@@ -1,5 +1,6 @@
 import { Phone, Sparkles, CheckCircle2 } from "lucide-react";
 import styles from "./Hero.module.css";
+import { QuoteForm } from "../QuoteForm/QuoteForm";
 
 export function Hero() {
   return (
@@ -40,6 +41,9 @@ export function Hero() {
               ennakkoperintä
             </span>
           </div>
+        </div>
+        <div className={styles.formWrap}>
+          <QuoteForm compact={true} />
         </div>
       </div>
     </section>

@@ -15,10 +15,20 @@
 }
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 420px;
     padding-top: 5rem;
     padding-bottom: 5rem;
   }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 420px;
+  }
+}
+
+.formWrap {
+  align-self: center;
 }
 .content {
   display: flex;

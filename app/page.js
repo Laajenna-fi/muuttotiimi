@@ -5,7 +5,6 @@ import { Process } from "./components/Process/Process";
 import { About } from "./components/About/About";
 import { FAQ } from "./components/FAQ/FAQ";
 import { Footer } from "./components/Footer/Footer";
-import { QuoteForm } from "./components/QuoteForm/QuoteForm";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -14,7 +13,6 @@ export default function Home() {
       <Navbar />
       <main className={styles.main}>
         <Hero />
-        <FormSection />
         <Services />
         <Process />
         <About />
@@ -22,16 +20,5 @@ export default function Home() {
       </main>
       <Footer />
     </div>
-  );
-}
-
-function FormSection() {
-  return (
-    <section className={styles.formSection}>
-      <h2 className={styles.sectionTitle}>Pyydä tarjous</h2>
-      <div id="lomake">
-        <QuoteForm />
-      </div>
-    </section>
   );
 }
