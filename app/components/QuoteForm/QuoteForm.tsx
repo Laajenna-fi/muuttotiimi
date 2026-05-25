@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Textarea } from "../ui/textarea";
-import { ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, Check } from "lucide-react";
 import styles from "./QuoteForm.module.css";
 
 type AddressBlock = {
@@ -38,6 +38,7 @@ const STEPS = [
 export function QuoteForm({ compact = false }: { compact?: boolean }) {
   const [step, setStep] = useState(0);
   const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
   const [from, setFrom] = useState<AddressBlock>(emptyAddress);
   const [to, setTo] = useState<AddressBlock>(emptyAddress);
@@ -53,16 +54,70 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
   const next = () => setStep((s) => Math.min(s + 1, STEPS.length - 1));
   const prev = () => setStep((s) => Math.max(s - 1, 0));
 
+  const isStepComplete = (i: number) => {
+    if (i === 0) {
+      return Boolean(
+        from.housingType &&
+        from.squareMeters &&
+        from.floor &&
+        from.elevator &&
+        from.street &&
+        from.city &&
+        /^\d{5}$/.test(from.postalCode),
+      );
+    }
+    if (i === 1) {
+      return Boolean(
+        to.housingType &&
+        to.squareMeters &&
+        to.floor &&
+        to.elevator &&
+        to.street &&
+        to.city &&
+        /^\d{5}$/.test(to.postalCode),
+      );
+    }
+    if (i === 2) {
+      return Boolean(movingDate && volume);
+    }
+    if (i === 3) {
+      return Boolean(name && email && phone);
+    }
+    return false;
+  };
+
+  const validateCurrentStep = () => {
+    if (!formRef.current) return false;
+    const els = Array.from(
+      formRef.current.querySelectorAll<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >(`[data-step="${step}"]`),
+    );
+    for (const el of els) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        return false;
+      }
+    }
+    return true;
+  };
+
   return (
     <form
       id="lomake"
+      ref={formRef}
       className={`${styles.form} ${compact ? styles.compact : ""}`}
       onSubmit={(e) => {
         e.preventDefault();
         if (!isLast) {
+          if (!validateCurrentStep()) return;
           next();
           return;
         }
+        if (formRef.current && !formRef.current.reportValidity()) {
+          return;
+        }
+
         setSent(true);
       }}
     >
@@ -73,24 +128,24 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         aria-label="Lomakkeen vaiheet"
       >
         {STEPS.map((label, i) => {
-          const state = i < step ? "done" : i === step ? "active" : "upcoming";
+          const completed = isStepComplete(i);
+          const state = completed ? "done" : i === step ? "active" : "upcoming";
           return (
             <span key={label} style={{ display: "contents" }}>
-              <button
-                type="button"
+              <div
                 role="tab"
                 aria-selected={i === step}
                 aria-label={`Vaihe ${i + 1}: ${label}`}
-                onClick={() => setStep(i)}
                 className={`${styles.ball} ${styles[state]}`}
               >
-                <span>{i + 1}</span>
-              </button>
+                {completed ? (
+                  <Check className={styles.ballIcon} />
+                ) : (
+                  <span>{i + 1}</span>
+                )}
+              </div>
               {i < STEPS.length - 1 && (
-                <div
-                  aria-hidden
-                  className={styles.connector}
-                />
+                <div aria-hidden className={styles.connector} />
               )}
             </span>
           );
@@ -106,6 +161,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
       {step === 0 && (
         <AddressFields
+          stepIndex={0}
           legend="Nykyinen asunto"
           addressLegend="Nykyinen osoite"
           value={from}
@@ -115,6 +171,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
       {step === 1 && (
         <AddressFields
+          stepIndex={1}
           legend="Uusi asunto"
           addressLegend="Uusi osoite"
           value={to}
@@ -130,6 +187,8 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             <Input
               id="movingDate"
               type="date"
+              data-step={2}
+              required
               value={movingDate}
               onChange={(e) => setMovingDate(e.target.value)}
             />
@@ -139,6 +198,8 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             <select
               id="volume"
               className={styles.select}
+              data-step={2}
+              required
               value={volume}
               onChange={(e) => setVolume(e.target.value)}
             >
@@ -152,6 +213,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             <Label htmlFor="notes">Lisätietoja</Label>
             <Textarea
               id="notes"
+              data-step={2}
               rows={4}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -169,6 +231,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             <Input
               id="name"
               required
+              data-step={3}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Etu- ja sukunimi"
@@ -180,6 +243,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
               id="email"
               type="email"
               required
+              data-step={3}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nimi@osoite.fi"
@@ -191,6 +255,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
               id="phone"
               type="tel"
               required
+              data-step={3}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="040 123 4567"
@@ -204,6 +269,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             <select
               id="referral"
               className={styles.select}
+              data-step={3}
               value={referral}
               onChange={(e) => setReferral(e.target.value)}
             >
@@ -255,11 +321,13 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 }
 
 function AddressFields({
+  stepIndex,
   legend,
   addressLegend,
   value,
   onChange,
 }: {
+  stepIndex: number;
   legend: string;
   addressLegend: string;
   value: AddressBlock;
@@ -276,6 +344,8 @@ function AddressFields({
         <Label htmlFor="housingType">Asuntotyyppi*</Label>
         <select
           id="housingType"
+          data-step={stepIndex}
+          required
           className={styles.select}
           value={value.housingType}
           onChange={(e) => set("housingType", e.target.value)}
@@ -291,6 +361,8 @@ function AddressFields({
         <Label htmlFor="sqm">Neliöt (m²)*</Label>
         <Input
           id="sqm"
+          data-step={stepIndex}
+          required
           type="number"
           value={value.squareMeters}
           onChange={(e) => set("squareMeters", e.target.value)}
@@ -302,6 +374,8 @@ function AddressFields({
           <Label htmlFor="floor">Kerros*</Label>
           <Input
             id="floor"
+            data-step={stepIndex}
+            required
             type="number"
             className={styles.select}
             value={value.floor}
@@ -320,6 +394,8 @@ function AddressFields({
           <Label htmlFor="elevator">Hissi*</Label>
           <select
             id="elevator"
+            data-step={stepIndex}
+            required
             className={styles.select}
             value={value.elevator}
             onChange={(e) => set("elevator", e.target.value)}
@@ -336,6 +412,8 @@ function AddressFields({
       <div className={styles.field}>
         <Input
           placeholder="Katuosoite*"
+          data-step={stepIndex}
+          required
           value={value.street}
           onChange={(e) => set("street", e.target.value)}
         />
@@ -344,6 +422,8 @@ function AddressFields({
         <div className={styles.field}>
           <Input
             placeholder="Kaupunki*"
+            data-step={stepIndex}
+            required
             value={value.city}
             onChange={(e) => set("city", e.target.value)}
           />
@@ -351,8 +431,14 @@ function AddressFields({
         <div className={styles.field}>
           <Input
             placeholder="Postinumero*"
+            data-step={stepIndex}
+            required
             value={value.postalCode}
             onChange={(e) => set("postalCode", e.target.value)}
+            pattern="\d{5}"
+            maxLength={5}
+            inputMode="numeric"
+            title="Postinumero must be 5 digits"
           />
         </div>
       </div>
