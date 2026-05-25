@@ -3,60 +3,244 @@
 import { useState } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
-import { Textarea } from "../ui/textarea";
 import { Label } from "../ui/label";
-import { CheckCircle2 } from "lucide-react";
+import { Textarea } from "../ui/textarea";
+import { Check, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import styles from "./QuoteForm.module.css";
 
+type AddressBlock = {
+  housingType: string;
+  squareMeters: string;
+  floor: string;
+  elevator: string;
+  street: string;
+  city: string;
+  postalCode: string;
+};
+
+const emptyAddress: AddressBlock = {
+  housingType: "Kerrostalo",
+  squareMeters: "",
+  floor: "",
+  elevator: "",
+  street: "",
+  city: "",
+  postalCode: "",
+};
+
+const STEPS = [
+  "Mistä olet muuttamassa?",
+  "Mihin olet muuttamassa?",
+  "Muuton tiedot",
+  "Yhteystiedot",
+];
+
 export function QuoteForm({ compact = false }: { compact?: boolean }) {
+  const [step, setStep] = useState(0);
   const [sent, setSent] = useState(false);
+
+  const [from, setFrom] = useState<AddressBlock>(emptyAddress);
+  const [to, setTo] = useState<AddressBlock>(emptyAddress);
+  const [movingDate, setMovingDate] = useState("");
+  const [volume, setVolume] = useState("");
+  const [notes, setNotes] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [referral, setReferral] = useState("");
+
+  const isLast = step === STEPS.length - 1;
+  const next = () => setStep((s) => Math.min(s + 1, STEPS.length - 1));
+  const prev = () => setStep((s) => Math.max(s - 1, 0));
+
   return (
     <form
+      id="lomake"
+      className={`${styles.form} ${compact ? styles.compact : ""}`}
       onSubmit={(e) => {
         e.preventDefault();
+        if (!isLast) {
+          next();
+          return;
+        }
         setSent(true);
       }}
-      className={styles.form}
     >
+      {/* Step balls */}
+      <div
+        className={styles.steps}
+        role="tablist"
+        aria-label="Lomakkeen vaiheet"
+      >
+        {STEPS.map((label, i) => {
+          const state = i < step ? "done" : i === step ? "active" : "upcoming";
+          return (
+            <button
+              key={label}
+              type="button"
+              role="tab"
+              aria-selected={i === step}
+              aria-label={`Vaihe ${i + 1}: ${label}`}
+              onClick={() => setStep(i)}
+              className={`${styles.ball} ${styles[state]}`}
+            >
+              {state === "done" ? (
+                <Check className={styles.ballIcon} />
+              ) : (
+                <span>{i + 1}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
       <div>
-        <h3 className={styles.title}>Pyydä ilmainen tarjous</h3>
+        <h3 className={styles.title}>{STEPS[step]}</h3>
         <p className={styles.subtitle}>
-          Vastaamme yleensä saman päivän aikana.
+          Vaihe {step + 1} / {STEPS.length}
         </p>
       </div>
-      <div className={styles.gridTwo}>
-        <div className={styles.field}>
-          <Label htmlFor="name">Nimi</Label>
-          <Input id="name" required placeholder="Etu- ja sukunimi" />
-        </div>
-        <div className={styles.field}>
-          <Label htmlFor="phone">Puhelin</Label>
-          <Input id="phone" required type="tel" placeholder="040 123 4567" />
-        </div>
-      </div>
-      <div className={styles.gridTwo}>
-        <div className={styles.field}>
-          <Label htmlFor="from">Mistä</Label>
-          <Input id="from" required placeholder="Lähtöosoite" />
-        </div>
-        <div className={styles.field}>
-          <Label htmlFor="to">Mihin</Label>
-          <Input id="to" required placeholder="Kohdeosoite" />
-        </div>
-      </div>
-      {!compact && (
-        <div className={styles.field}>
-          <Label htmlFor="msg">Lisätiedot</Label>
-          <Textarea
-            id="msg"
-            rows={3}
-            placeholder="Asunnon koko, hissi, päivämäärä…"
-          />
+
+      {step === 0 && (
+        <AddressFields
+          legend="Nykyinen asunto"
+          addressLegend="Nykyinen osoite"
+          value={from}
+          onChange={setFrom}
+        />
+      )}
+
+      {step === 1 && (
+        <AddressFields
+          legend="Uusi asunto"
+          addressLegend="Uusi osoite"
+          value={to}
+          onChange={setTo}
+        />
+      )}
+
+      {step === 2 && (
+        <div className={styles.fields}>
+          <p className={styles.section}>Muuton tiedot</p>
+          <div className={styles.field}>
+            <Label htmlFor="movingDate">Muuttopäivä</Label>
+            <Input
+              id="movingDate"
+              type="date"
+              value={movingDate}
+              onChange={(e) => setMovingDate(e.target.value)}
+            />
+          </div>
+          <div className={styles.field}>
+            <Label htmlFor="volume">Tavaroiden määrä</Label>
+            <select
+              id="volume"
+              className={styles.select}
+              value={volume}
+              onChange={(e) => setVolume(e.target.value)}
+            >
+              <option value="">Valitse</option>
+              <option>Vähän (yksiö)</option>
+              <option>Keskiverto (2–3 h)</option>
+              <option>Paljon (4+ h)</option>
+            </select>
+          </div>
+          <div className={styles.field}>
+            <Label htmlFor="notes">Lisätietoja</Label>
+            <Textarea
+              id="notes"
+              rows={4}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="Esim. pianoja, kassakaappeja, hauraita esineitä…"
+            />
+          </div>
         </div>
       )}
-      <Button type="submit" style={{ width: "100%" }}>
-        Lähetä tarjouspyyntö
-      </Button>
+
+      {step === 3 && (
+        <div className={styles.fields}>
+          <p className={styles.section}>Yhteystiedot</p>
+          <div className={styles.field}>
+            <Label htmlFor="name">Nimi</Label>
+            <Input
+              id="name"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Etu- ja sukunimi"
+            />
+          </div>
+          <div className={styles.field}>
+            <Label htmlFor="email">Sähköposti</Label>
+            <Input
+              id="email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="nimi@osoite.fi"
+            />
+          </div>
+          <div className={styles.field}>
+            <Label htmlFor="phone">Puhelin</Label>
+            <Input
+              id="phone"
+              type="tel"
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="040 123 4567"
+            />
+          </div>
+
+          <p className={styles.section}>Vapaaehtoinen kysymys</p>
+
+          <div className={styles.field}>
+            <Label htmlFor="referral">Mistä kuulit meistä</Label>
+            <select
+              id="referral"
+              className={styles.select}
+              value={referral}
+              onChange={(e) => setReferral(e.target.value)}
+            >
+              <option value="">Valitse</option>
+              <option>Googlen hakutuloksesta</option>
+              <option>Facebook / Instagram</option>
+              <option>Suosittelu</option>
+              <option>Esitteen / mainos</option>
+              <option>Muu</option>
+            </select>
+          </div>
+
+          <div className={styles.spacer} />
+          <div className={styles.spacer} />
+          <div className={styles.spacer} />
+        </div>
+      )}
+
+      <div className={styles.actions}>
+        {step > 0 ? (
+          <Button
+            type="button"
+            onClick={prev}
+            style={{
+              background: "var(--background)",
+              color: "var(--foreground)",
+              border: "1px solid var(--border)",
+            }}
+          >
+            <ChevronLeft className={styles.btnIcon} /> Edellinen
+          </Button>
+        ) : (
+          <span />
+        )}
+        <Button type="submit" className={styles.nextBtn}>
+          {isLast ? "Lähetä tarjouspyyntö" : "Seuraava"}
+          {!isLast && <ChevronRight className={styles.btnIcon} />}
+        </Button>
+      </div>
+
       {sent && (
         <p className={styles.confirm}>
           <CheckCircle2 className={styles.confirmIcon} /> Kiitos! Olemme pian
@@ -64,5 +248,111 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         </p>
       )}
     </form>
+  );
+}
+
+function AddressFields({
+  legend,
+  addressLegend,
+  value,
+  onChange,
+}: {
+  legend: string;
+  addressLegend: string;
+  value: AddressBlock;
+  onChange: (v: AddressBlock) => void;
+}) {
+  const set = <K extends keyof AddressBlock>(k: K, v: AddressBlock[K]) =>
+    onChange({ ...value, [k]: v });
+
+  return (
+    <div className={styles.fields}>
+      <p className={styles.section}>{legend}</p>
+
+      <div className={styles.field}>
+        <Label htmlFor="housingType">Asuntotyyppi</Label>
+        <select
+          id="housingType"
+          className={styles.select}
+          value={value.housingType}
+          onChange={(e) => set("housingType", e.target.value)}
+        >
+          <option>Kerrostalo</option>
+          <option>Rivitalo</option>
+          <option>Omakotitalo</option>
+          <option>Paritalo</option>
+        </select>
+      </div>
+
+      <div className={styles.field}>
+        <Label htmlFor="sqm">Neliöt (m²)</Label>
+        <Input
+          id="sqm"
+          type="number"
+          value={value.squareMeters}
+          onChange={(e) => set("squareMeters", e.target.value)}
+        />
+      </div>
+
+      <div className={styles.gridTwo}>
+        <div className={styles.field}>
+          <Label htmlFor="floor">Kerros</Label>
+          <Input
+            id="floor"
+            type="number"
+            className={styles.select}
+            value={value.floor}
+            onChange={(e) => {
+              const v = (e.target as HTMLInputElement).value
+                .replace(/\D/g, "")
+                .slice(0, 2);
+              set("floor", v);
+            }}
+            placeholder="Kerros"
+            min={0}
+            max={99}
+          />
+        </div>
+        <div className={styles.field}>
+          <Label htmlFor="elevator">Hissi</Label>
+          <select
+            id="elevator"
+            className={styles.select}
+            value={value.elevator}
+            onChange={(e) => set("elevator", e.target.value)}
+          >
+            <option value="">Valitse</option>
+            <option>Kyllä</option>
+            <option>Ei</option>
+          </select>
+        </div>
+      </div>
+
+      <p className={styles.section}>{addressLegend}</p>
+
+      <div className={styles.field}>
+        <Input
+          placeholder="Katuosoite"
+          value={value.street}
+          onChange={(e) => set("street", e.target.value)}
+        />
+      </div>
+      <div className={styles.gridTwo}>
+        <div className={styles.field}>
+          <Input
+            placeholder="Kaupunki"
+            value={value.city}
+            onChange={(e) => set("city", e.target.value)}
+          />
+        </div>
+        <div className={styles.field}>
+          <Input
+            placeholder="Postinumero"
+            value={value.postalCode}
+            onChange={(e) => set("postalCode", e.target.value)}
+          />
+        </div>
+      </div>
+    </div>
   );
 }
