@@ -12,7 +12,7 @@ export function Hero() {
           </span>
           <h1 className={styles.title}>
             Muutto sujuu, kun homman hoitaa{" "}
-            <span className={styles.accent}>Sinimuutto</span>.
+            <span className={styles.accent}>Muuttotiimi</span>.
           </h1>
           <p className={styles.lead}>
             Edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla.

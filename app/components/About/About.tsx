@@ -8,7 +8,7 @@ export function About() {
         <div className={styles.copy}>
           <h2 className={styles.heading}>Meistä</h2>
           <p className={styles.text}>
-            Sinimuutto on perustettu vuonna 2018 helpottamaan tavallisten
+            Muuttotiimi on perustettu vuonna 2018 helpottamaan tavallisten
             ihmisten arkea. Emme myy hifistelyä — myymme rehellistä työtä
             reiluun hintaan. Tiimimme koostuu kokeneista muuttomiehistä ja
             ‑naisista, jotka tietävät miten hauras kaappi nostetaan portaissa

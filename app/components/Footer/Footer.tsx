@@ -10,7 +10,7 @@ export function Footer() {
             <span className={styles.brandMark}>
               <Truck className={styles.brandIcon} />
             </span>
-            Sinimuutto
+            Muuttotiimi
           </div>
           <p className={styles.text}>
             Edullinen muuttoapu pääkaupunkiseudulla. Y-tunnus 1234567-8.
@@ -19,7 +19,7 @@ export function Footer() {
         <div className={styles.textColumn}>
           <div className={styles.label}>Yhteys</div>
           <p className={styles.contactLine}>040 123 4567</p>
-          <p>info@sinimuutto.fi</p>
+          <p>info@muuttotiimi.fi</p>
         </div>
         <div className={styles.textColumn}>
           <div className={styles.label}>Maksutavat</div>
@@ -36,7 +36,7 @@ export function Footer() {
         </div>
       </div>
       <div className={styles.copyright}>
-        © {new Date().getFullYear()} Sinimuutto Oy
+        © {new Date().getFullYear()} Muuttotiimi Oy
       </div>
     </footer>
   );

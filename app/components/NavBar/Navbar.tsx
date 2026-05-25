@@ -9,7 +9,7 @@ export function Navbar() {
           <span className={styles.brandMark}>
             <Truck className={styles.brandIcon} />
           </span>
-          Sinimuutto
+          Muuttotiimi
         </a>
         <nav className={styles.nav}>
           <a href="#prosessi">Prosessi</a>

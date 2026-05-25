@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Sinimuutto",
+  title: "Muuttotiimi",
   description: "Reilu ja luotettava muuttopalvelu pääkaupunkiseudulla.",
 };
 
