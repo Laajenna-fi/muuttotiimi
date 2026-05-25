@@ -1,0 +1,50 @@
+.tinted {
+  background: color-mix(in oklab, var(--secondary) 40%, transparent);
+  padding: 3.5rem 0;
+}
+.container {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 1rem;
+}
+.heading {
+  margin-bottom: 2rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+.cards4 {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .cards4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .cards4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.card {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 1.25rem;
+}
+.icon {
+  margin-bottom: 0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--primary);
+}
+.cardTitle {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.cardText {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}

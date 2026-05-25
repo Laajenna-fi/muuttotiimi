@@ -1,0 +1,47 @@
+import { Phone, Sparkles, CheckCircle2 } from "lucide-react";
+import styles from "./Hero.module.css";
+
+export function Hero() {
+  return (
+    <section className={styles.section}>
+      <div className={styles.grid}>
+        <div className={styles.content}>
+          <span className={styles.badge}>
+            <Sparkles className={styles.badgeIcon} /> Reilut hinnat, ei
+            piilokuluja
+          </span>
+          <h1 className={styles.title}>
+            Muutto sujuu, kun homman hoitaa{" "}
+            <span className={styles.accent}>Sinimuutto</span>.
+          </h1>
+          <p className={styles.lead}>
+            Edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla.
+            Pakkaamme, kannamme ja kuljetamme — sinä saat avaimet käteen
+            ‑palvelun ilman yllätyksiä.
+          </p>
+          <div className={styles.actions}>
+            <a href="#lomake" className={styles.primaryBtn}>
+              Pyydä tarjous
+            </a>
+            <a href="tel:+358401234567" className={styles.secondaryBtn}>
+              <Phone className={styles.actionIcon} /> Soita meille
+            </a>
+          </div>
+          <div className={styles.benefits}>
+            <span className={styles.benefit}>
+              <CheckCircle2 className={styles.benefitIcon} /> Vakuutettu
+              kuljetus
+            </span>
+            <span className={styles.benefit}>
+              <CheckCircle2 className={styles.benefitIcon} /> Kiinteä hinta
+            </span>
+            <span className={styles.benefit}>
+              <CheckCircle2 className={styles.benefitIcon} /> Y-tunnus &
+              ennakkoperintä
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

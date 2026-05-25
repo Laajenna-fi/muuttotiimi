@@ -1,0 +1,43 @@
+import { Truck } from "lucide-react";
+import styles from "./Footer.module.css";
+
+export function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.grid}>
+        <div>
+          <div className={styles.brandRow}>
+            <span className={styles.brandMark}>
+              <Truck className={styles.brandIcon} />
+            </span>
+            Sinimuutto
+          </div>
+          <p className={styles.text}>
+            Edullinen muuttoapu pääkaupunkiseudulla. Y-tunnus 1234567-8.
+          </p>
+        </div>
+        <div className={styles.textColumn}>
+          <div className={styles.label}>Yhteys</div>
+          <p className={styles.contactLine}>040 123 4567</p>
+          <p>info@sinimuutto.fi</p>
+        </div>
+        <div className={styles.textColumn}>
+          <div className={styles.label}>Maksutavat</div>
+          <div className={styles.payments}>
+            {["Visa", "Mastercard", "MobilePay", "Lasku", "Käteinen"].map(
+              (p) => (
+                <span key={p} className={styles.payTag}>
+                  {p}
+                </span>
+              ),
+            )}
+          </div>
+          <p className={styles.smallText}>Kotitalousvähennyskelpoinen.</p>
+        </div>
+      </div>
+      <div className={styles.copyright}>
+        © {new Date().getFullYear()} Sinimuutto Oy
+      </div>
+    </footer>
+  );
+}
