@@ -23,7 +23,6 @@
 .steps {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.5rem;
 }
 .ball {
@@ -57,6 +56,19 @@
   background: color-mix(in oklab, var(--primary) 85%, transparent);
   color: var(--primary-foreground);
   border-color: var(--primary);
+}
+.ball.done + .connector {
+  background: var(--primary);
+}
+.ball.active + .connector {
+  background: var(--primary);
+}
+
+.connector {
+  flex: 1 1 auto;
+  height: 2px;
+  background: var(--border);
+  border-radius: 1px;
 }
 .ballIcon {
   width: 1rem;

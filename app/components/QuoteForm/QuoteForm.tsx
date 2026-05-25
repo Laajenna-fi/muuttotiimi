@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Textarea } from "../ui/textarea";
-import { Check, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import styles from "./QuoteForm.module.css";
 
 type AddressBlock = {
@@ -75,21 +75,24 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         {STEPS.map((label, i) => {
           const state = i < step ? "done" : i === step ? "active" : "upcoming";
           return (
-            <button
-              key={label}
-              type="button"
-              role="tab"
-              aria-selected={i === step}
-              aria-label={`Vaihe ${i + 1}: ${label}`}
-              onClick={() => setStep(i)}
-              className={`${styles.ball} ${styles[state]}`}
-            >
-              {state === "done" ? (
-                <Check className={styles.ballIcon} />
-              ) : (
+            <span key={label} style={{ display: "contents" }}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={i === step}
+                aria-label={`Vaihe ${i + 1}: ${label}`}
+                onClick={() => setStep(i)}
+                className={`${styles.ball} ${styles[state]}`}
+              >
                 <span>{i + 1}</span>
+              </button>
+              {i < STEPS.length - 1 && (
+                <div
+                  aria-hidden
+                  className={styles.connector}
+                />
               )}
-            </button>
+            </span>
           );
         })}
       </div>
@@ -123,7 +126,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         <div className={styles.fields}>
           <p className={styles.section}>Muuton tiedot</p>
           <div className={styles.field}>
-            <Label htmlFor="movingDate">Muuttopäivä</Label>
+            <Label htmlFor="movingDate">Muuttopäivä*</Label>
             <Input
               id="movingDate"
               type="date"
@@ -132,7 +135,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             />
           </div>
           <div className={styles.field}>
-            <Label htmlFor="volume">Tavaroiden määrä</Label>
+            <Label htmlFor="volume">Tavaroiden määrä*</Label>
             <select
               id="volume"
               className={styles.select}
@@ -162,7 +165,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
         <div className={styles.fields}>
           <p className={styles.section}>Yhteystiedot</p>
           <div className={styles.field}>
-            <Label htmlFor="name">Nimi</Label>
+            <Label htmlFor="name">Nimi*</Label>
             <Input
               id="name"
               required
@@ -172,7 +175,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             />
           </div>
           <div className={styles.field}>
-            <Label htmlFor="email">Sähköposti</Label>
+            <Label htmlFor="email">Sähköposti*</Label>
             <Input
               id="email"
               type="email"
@@ -183,7 +186,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             />
           </div>
           <div className={styles.field}>
-            <Label htmlFor="phone">Puhelin</Label>
+            <Label htmlFor="phone">Puhelin*</Label>
             <Input
               id="phone"
               type="tel"
@@ -270,7 +273,7 @@ function AddressFields({
       <p className={styles.section}>{legend}</p>
 
       <div className={styles.field}>
-        <Label htmlFor="housingType">Asuntotyyppi</Label>
+        <Label htmlFor="housingType">Asuntotyyppi*</Label>
         <select
           id="housingType"
           className={styles.select}
@@ -285,7 +288,7 @@ function AddressFields({
       </div>
 
       <div className={styles.field}>
-        <Label htmlFor="sqm">Neliöt (m²)</Label>
+        <Label htmlFor="sqm">Neliöt (m²)*</Label>
         <Input
           id="sqm"
           type="number"
@@ -296,7 +299,7 @@ function AddressFields({
 
       <div className={styles.gridTwo}>
         <div className={styles.field}>
-          <Label htmlFor="floor">Kerros</Label>
+          <Label htmlFor="floor">Kerros*</Label>
           <Input
             id="floor"
             type="number"
@@ -314,7 +317,7 @@ function AddressFields({
           />
         </div>
         <div className={styles.field}>
-          <Label htmlFor="elevator">Hissi</Label>
+          <Label htmlFor="elevator">Hissi*</Label>
           <select
             id="elevator"
             className={styles.select}
@@ -332,7 +335,7 @@ function AddressFields({
 
       <div className={styles.field}>
         <Input
-          placeholder="Katuosoite"
+          placeholder="Katuosoite*"
           value={value.street}
           onChange={(e) => set("street", e.target.value)}
         />
@@ -340,14 +343,14 @@ function AddressFields({
       <div className={styles.gridTwo}>
         <div className={styles.field}>
           <Input
-            placeholder="Kaupunki"
+            placeholder="Kaupunki*"
             value={value.city}
             onChange={(e) => set("city", e.target.value)}
           />
         </div>
         <div className={styles.field}>
           <Input
-            placeholder="Postinumero"
+            placeholder="Postinumero*"
             value={value.postalCode}
             onChange={(e) => set("postalCode", e.target.value)}
           />
