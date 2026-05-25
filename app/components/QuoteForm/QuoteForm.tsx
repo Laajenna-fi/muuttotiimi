@@ -21,7 +21,8 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       <div>
         <h3 className={styles.title}>Pyydä ilmainen tarjous</h3>
         <p className={styles.subtitle}>
-          Vastaamme yleensä saman päivän aikana.
+          Vastaamme yleensä saman päivän
+          aikana.se7yrushjdwioueryghjdnwieurytghbjdnkwruihg
         </p>
       </div>
       <div className={styles.gridTwo}>
