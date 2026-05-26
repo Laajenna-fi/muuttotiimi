@@ -17,8 +17,8 @@ export function Navbar() {
           <a href="#palvelut">Palvelut</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <a href="tel:+358401234567" className={styles.cta}>
-          <Phone className={styles.ctaIcon} /> 040 123 4567
+        <a href="#lomake" className={styles.cta}>
+          Pyydä tarjous
         </a>
       </div>
     </header>

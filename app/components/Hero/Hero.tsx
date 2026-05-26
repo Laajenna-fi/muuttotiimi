@@ -1,4 +1,4 @@
-import { Phone, Sparkles, CheckCircle2 } from "lucide-react";
+import { Phone, Sparkles, CheckCircle2, Mail } from "lucide-react";
 import styles from "./Hero.module.css";
 import { QuoteForm } from "../QuoteForm/QuoteForm";
 
@@ -7,10 +7,10 @@ export function Hero() {
     <section className={styles.section}>
       <div className={styles.grid}>
         <div className={styles.content}>
-          <span className={styles.badge}>
+          {/* <span className={styles.badge}>
             <Sparkles className={styles.badgeIcon} /> Reilut hinnat, ei
             piilokuluja
-          </span>
+          </span> */}
           <h1 className={styles.title}>
             Muutto sujuu, kun homman hoitaa{" "}
             <span className={styles.accent}>Muuttotiimi</span>.
@@ -21,11 +21,14 @@ export function Hero() {
             ‑palvelun ilman yllätyksiä.
           </p>
           <div className={styles.actions}>
-            <a href="#lomake" className={styles.primaryBtn}>
-              Pyydä tarjous
+            <a href="tel:+358401234567" className={styles.primaryBtn}>
+              <Phone className={styles.actionIcon} /> {"\u00A0"} +358401234567
             </a>
-            <a href="tel:+358401234567" className={styles.secondaryBtn}>
-              <Phone className={styles.actionIcon} /> Soita meille
+            <a
+              href="mailto:info@muuttotiimi.fi"
+              className={styles.secondaryBtn}
+            >
+              <Mail className={styles.actionIcon} /> info@muuttotiimi.fi
             </a>
           </div>
           <div className={styles.benefits}>
