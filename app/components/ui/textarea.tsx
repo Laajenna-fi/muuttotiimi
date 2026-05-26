@@ -2,7 +2,7 @@ import type { TextareaHTMLAttributes, CSSProperties } from "react";
 
 const baseStyle: CSSProperties = {
   width: "100%",
-  minHeight: "5rem",
+  minHeight: "11.4rem",
   borderRadius: "0.5rem",
   border: "1px solid var(--border)",
   background: "var(--background)",
