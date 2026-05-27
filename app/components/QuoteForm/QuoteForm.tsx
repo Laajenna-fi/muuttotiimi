@@ -35,9 +35,13 @@ const STEPS = [
   "Yhteystiedot",
 ];
 
-export function QuoteForm({ compact = false }: { compact?: boolean }) {
+export function QuoteForm({
+  compact = false,
+}: Readonly<{ compact?: boolean }>) {
   const [step, setStep] = useState(0);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const formRef = useRef<HTMLFormElement | null>(null);
 
   const [from, setFrom] = useState<AddressBlock>(emptyAddress);
@@ -53,6 +57,26 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
   const isLast = step === STEPS.length - 1;
   const next = () => setStep((s) => Math.min(s + 1, STEPS.length - 1));
   const prev = () => setStep((s) => Math.max(s - 1, 0));
+  let submitLabel = "Seuraava";
+  if (isLast) {
+    submitLabel = "Lähetä tarjouspyyntö";
+  }
+  if (submitting) {
+    submitLabel = "Lähetetään...";
+  }
+
+  const resetForm = () => {
+    setStep(0);
+    setFrom(emptyAddress);
+    setTo(emptyAddress);
+    setMovingDate("");
+    setVolume("");
+    setNotes("");
+    setName("");
+    setEmail("");
+    setPhone("");
+    setReferral("");
+  };
 
   const isStepComplete = (i: number) => {
     if (i === 0) {
@@ -102,12 +126,24 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
     return true;
   };
 
+  const buildSubmission = () => ({
+    from,
+    to,
+    movingDate,
+    volume,
+    notes,
+    name,
+    email,
+    phone,
+    referral,
+  });
+
   return (
     <form
       id="lomake"
       ref={formRef}
       className={`${styles.form} ${compact ? styles.compact : ""}`}
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
         if (!isLast) {
           if (!validateCurrentStep()) return;
@@ -118,7 +154,35 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
           return;
         }
 
-        setSent(true);
+        setSubmitting(true);
+        setSubmitError("");
+
+        try {
+          const res = await fetch("https://formspree.io/f/xdajprlb", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(buildSubmission()),
+          });
+
+          if (res.ok) {
+            setSent(true);
+            resetForm();
+          } else {
+            const body = await res.json().catch(() => null);
+            setSubmitError(
+              body?.error || "Virhe lähettäessä viestiä. Yritä uudelleen.",
+            );
+          }
+        } catch {
+          setSubmitError(
+            "Virhe lähettäessä viestiä. Tarkista internet-yhteys.",
+          );
+        } finally {
+          setSubmitting(false);
+        }
       }}
     >
       {/* Step balls */}
@@ -129,7 +193,14 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       >
         {STEPS.map((label, i) => {
           const completed = isStepComplete(i);
-          const state = completed ? "done" : i === step ? "active" : "upcoming";
+          let state: "done" | "active" | "upcoming";
+          if (completed) {
+            state = "done";
+          } else if (i === step) {
+            state = "active";
+          } else {
+            state = "upcoming";
+          }
           return (
             <span key={label} style={{ display: "contents" }}>
               <div
@@ -305,10 +376,12 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
           <span />
         )}
         <Button type="submit" className={styles.nextBtn}>
-          {isLast ? "Lähetä tarjouspyyntö" : "Seuraava"}
+          {submitLabel}
           {!isLast && <ChevronRight className={styles.btnIcon} />}
         </Button>
       </div>
+
+      {submitError && <p className={styles.confirm}>{submitError}</p>}
 
       {sent && (
         <p className={styles.confirm}>
@@ -326,13 +399,13 @@ function AddressFields({
   addressLegend,
   value,
   onChange,
-}: {
+}: Readonly<{
   stepIndex: number;
   legend: string;
   addressLegend: string;
   value: AddressBlock;
   onChange: (v: AddressBlock) => void;
-}) {
+}>) {
   const set = <K extends keyof AddressBlock>(k: K, v: AddressBlock[K]) =>
     onChange({ ...value, [k]: v });
 
@@ -380,9 +453,7 @@ function AddressFields({
             className={styles.select}
             value={value.floor}
             onChange={(e) => {
-              const v = (e.target as HTMLInputElement).value
-                .replace(/\D/g, "")
-                .slice(0, 2);
+              const v = e.target.value.replace(/\D/g, "").slice(0, 2);
               set("floor", v);
             }}
             placeholder="Kerros"
