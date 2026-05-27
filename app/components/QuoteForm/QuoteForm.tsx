@@ -127,15 +127,15 @@ export function QuoteForm({
   };
 
   const buildSubmission = () => ({
-    from,
-    to,
-    movingDate,
-    volume,
-    notes,
-    name,
-    email,
-    phone,
-    referral,
+    "Mistä:": from,
+    "Minne:": to,
+    "Muuttopäivä:": movingDate,
+    "Tavaroiden määrä:": volume,
+    "Lisätiedot:": notes,
+    "Nimi:": name,
+    "Sähköposti:": email,
+    "Puhelin:": phone,
+    "Mistä kuulit:": referral,
   });
 
   return (
