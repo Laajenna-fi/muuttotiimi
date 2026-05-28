@@ -560,6 +560,8 @@ function AddressFields({
             title="Postinumero must be 5 digits"
           />
         </div>
+        <div className={styles.spacer} />
+        <div className={styles.spacer} />
       </div>
     </div>
   );
