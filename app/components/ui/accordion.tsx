@@ -144,22 +144,29 @@ export function AccordionContent({
 
   const open = context.value === itemValue;
 
-  if (!open) {
-    return null;
-  }
-
   return (
     <div
       aria-hidden={!open}
       style={{
-        paddingBottom: "1rem",
-        color: "var(--muted-foreground)",
-        fontSize: "0.875rem",
-        lineHeight: 1.6,
+        display: "grid",
+        gridTemplateRows: open ? "1fr" : "0fr",
+        transition: "grid-template-rows 220ms ease",
       }}
       className={className}
     >
-      {children}
+      <div
+        style={{
+          overflow: "hidden",
+          paddingBottom: open ? "1rem" : "0",
+          color: "var(--muted-foreground)",
+          fontSize: "0.875rem",
+          lineHeight: 1.6,
+          opacity: open ? 1 : 0,
+          transition: "opacity 180ms ease, padding-bottom 220ms ease",
+        }}
+      >
+        {children}
+      </div>
     </div>
   );
 }
