@@ -8,24 +8,24 @@ import styles from "./FAQ.module.css";
 
 const faqs = [
   {
-    q: "Mihin hinta perustuu?",
-    a: "Kiinteä hinta lasketaan asunnon koon, etäisyyden ja lisäpalveluiden mukaan. Ei tuntiveloitusta — tiedät hinnan etukäteen.",
+    q: "Mitä eri maksutapoja tarjoamme?",
+    a: "Maksutapoina on muun muassa MobilePay tai lasku. Laskulla maksaminen edellyttää kunnossa olevia luottotietoja, koska luottotiedot tarkistetaan. Jos muuton tilaaja on yritys, tarvitsemme y-tunnuksen sekä tarkat laskutustiedot.",
   },
   {
-    q: "Onko kuljetus vakuutettu?",
-    a: "Kyllä, kuljetuksella on aina vastuuvakuutus.",
+    q: "Miten tavarat pitää valmistella?",
+    a: "Tärkeintä on, että irtaimisto on pakattu esimerkiksi muuttolaatikoihin, banaanilaatikoihin tai säkkeihin, jotta tavarat on helppo siirtää. Kaikki siirrettävät huonekalut pitää olla tyhjennettyjä ja siirtovalmiita, ellei purkamisesta ole erikseen sovittu. Suosittelemme pakkaamaan tavarat kestäviin ja pinottaviin muuttolaatikoihin sekä suojaamaan herkästi vaurioituvat esineet, kuten television tai vaalean sohvan. Jos huonekalun pystyy purkamaan osiin, se nopeuttaa ja helpottaa muuttoa.",
   },
   {
-    q: "Kuinka aikaisin pitää varata?",
-    a: "Mielellään 1–2 viikkoa etukäteen, mutta usein onnistuu lyhyemmälläkin varoitusajalla.",
+    q: "Mitä emme muuta?",
+    a: "Emme muuta irtaimiston turvallisuuden vuoksi esimerkiksi akustisia pianoja, flyygeleitä, isoja kassakaappeja, isoja asekaappeja, porealtaita, paljuja, erityisen suuria terraarioita tai akvaarioita, yli 150 kg painavia tavaroita tai huonekasveja pitkillä matkoilla talvilämpötiloissa. Suosittelemme näille omatoimista kuljetusta tai erikoiskuljetuksiin erikoistunutta palveluntarjoajaa. Epävarmoissa tilanteissa kannattaa olla yhteydessä.",
   },
   {
-    q: "Saako laskun verovähennyksenä?",
-    a: "Kyllä — olemme ennakkoperintärekisterissä, joten kotitalousvähennys koskee meitä.",
+    q: "Voinko matkustaa kohteiden välin muuttoauton kyydissä?",
+    a: "Jokaisessa muuttoajoneuvossa on kolme istumapaikkaa. Mikäli ajoneuvossa on tilaa, voit kulkea siirtymän muuttoautomme kyydissä.",
   },
   {
-    q: "Hoidatteko jätekuljetukset?",
-    a: "Hoidamme myös tarpeettomien tavaroiden poiskuljetuksen erillistä korvausta vastaan.",
+    q: "Tarjoammeko urakkahintaa?",
+    a: "Kyllä tarjoamme. Sovimme jokaisen urakan erikseen. Voit pyytää hintatarjouksen lomakkeen kautta.",
   },
 ];
 
