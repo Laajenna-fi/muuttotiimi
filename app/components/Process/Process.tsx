@@ -1,5 +1,13 @@
-import { ClipboardList, CalendarCheck, Boxes, Home } from "lucide-react";
-import styles from "../Section/Section.module.css";
+import { Fragment } from "react";
+import {
+  ArrowRight,
+  ArrowDown,
+  CalendarCheck,
+  Boxes,
+  ClipboardList,
+  Home,
+} from "lucide-react";
+import styles from "./Process.module.css";
 
 const steps = [
   {
@@ -26,16 +34,31 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="prosessi" className={styles.tinted}>
+    <section id="prosessi" className={styles.section}>
       <div className={styles.container}>
-        <h2 className={styles.heading}>Näin muutto etenee</h2>
-        <div className={styles.cards4}>
-          {steps.map((s) => (
-            <div key={s.title} className={styles.card}>
-              <s.icon className={styles.icon} />
-              <div className={styles.cardTitle}>{s.title}</div>
-              <p className={styles.cardText}>{s.text}</p>
-            </div>
+        <div className={styles.header}>
+          <p className={styles.kicker}>Prosessi</p>
+          <h2 className={styles.heading}>Näin muutto etenee</h2>
+        </div>
+        <div className={styles.flow}>
+          {steps.map((step, index) => (
+            <Fragment key={step.title}>
+              <div className={styles.step}>
+                <div className={styles.iconWrap}>
+                  <step.icon className={styles.icon} />
+                </div>
+                <div className={styles.stepContent}>
+                  <div className={styles.cardTitle}>{step.title}</div>
+                  <p className={styles.cardText}>{step.text}</p>
+                </div>
+              </div>
+              {index < steps.length - 1 ? (
+                <div className={styles.connector} aria-hidden="true">
+                  <ArrowRight className={styles.connectorIconDesktop} />
+                  <ArrowDown className={styles.connectorIconMobile} />
+                </div>
+              ) : null}
+            </Fragment>
           ))}
         </div>
       </div>
