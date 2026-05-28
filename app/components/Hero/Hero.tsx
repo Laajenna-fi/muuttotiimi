@@ -16,9 +16,9 @@ export function Hero() {
             <span className={styles.accent}>Muuttotiimi</span>.
           </h1>
           <p className={styles.lead}>
-            Edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla.
-            Pakkaamme, kannamme ja kuljetamme — sinä saat avaimet käteen
-            ‑palvelun ilman yllätyksiä.
+            Edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla
+            kotitalouksille ja yityksille. Pakkaamme, kannamme ja kuljetamme —
+            sinä saat avaimet käteen ‑palvelun ilman yllätyksiä.
           </p>
           <div className={styles.actions}>
             <a href="tel:+358401234567" className={styles.primaryBtn}>

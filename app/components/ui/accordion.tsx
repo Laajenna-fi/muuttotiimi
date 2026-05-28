@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode, useRef, useEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  type ReactNode,
+  useRef,
+  useEffect,
+} from "react";
 import type { CSSProperties } from "react";
 
 type AccordionContextValue = {
@@ -136,55 +143,19 @@ export function AccordionContent({
   }
 
   const open = context.value === itemValue;
-  const ref = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    // Ensure a stable starting height
-    if (open) {
-      // From 0 -> measured height -> auto
-      el.style.display = "block";
-      const full = el.scrollHeight;
-      el.style.height = "0px";
-      // trigger layout
-      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-      el.getBoundingClientRect();
-      el.style.transition = "height 240ms ease";
-      el.style.height = `${full}px`;
-      const onEnd = () => {
-        el.style.height = "auto";
-        el.removeEventListener("transitionend", onEnd);
-      };
-      el.addEventListener("transitionend", onEnd);
-    } else {
-      // From current (auto) -> measured -> 0
-      const full = el.scrollHeight;
-      el.style.height = `${full}px`;
-      // trigger layout
-      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-      el.getBoundingClientRect();
-      el.style.transition = "height 240ms ease";
-      el.style.height = `0px`;
-      const onEnd = () => {
-        el.style.display = "none";
-        el.removeEventListener("transitionend", onEnd);
-      };
-      el.addEventListener("transitionend", onEnd);
-    }
-  }, [open]);
+  if (!open) {
+    return null;
+  }
 
   return (
     <div
-      ref={ref}
       aria-hidden={!open}
       style={{
-        overflow: "hidden",
-        height: open ? "auto" : "0px",
-        paddingBottom: open ? "1rem" : "0",
+        paddingBottom: "1rem",
         color: "var(--muted-foreground)",
         fontSize: "0.875rem",
+        lineHeight: 1.6,
       }}
       className={className}
     >

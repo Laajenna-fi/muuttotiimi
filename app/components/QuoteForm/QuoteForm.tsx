@@ -427,6 +427,8 @@ function AddressFields({
           <option>Rivitalo</option>
           <option>Omakotitalo</option>
           <option>Paritalo</option>
+          <option>Toimistotila</option>
+          <option>Varasto</option>
         </select>
       </div>
 
