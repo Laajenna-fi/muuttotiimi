@@ -1,0 +1,151 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.kicker {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.heading {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--border) 84%, transparent);
+  background: color-mix(in oklab, var(--card) 97%, white);
+  padding: 1.1rem 1rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    color-mix(in oklab, var(--primary) 60%, white)
+  );
+  color: white;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.stepContent {
+  min-width: 0;
+}
+
+.cardTitle {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.cardText {
+  margin-top: 0.35rem;
+  color: var(--muted-foreground);
+}
+
+.connector {
+  display: grid;
+  place-items: center;
+  padding: 0.4rem 0;
+  color: color-mix(in oklab, var(--primary) 75%, var(--foreground));
+}
+
+.connectorIconDesktop,
+.connectorIconMobile {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.connectorIconMobile {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .flow {
+    gap: 0;
+  }
+
+  .step {
+    min-height: 100%;
+  }
+
+  .connector {
+    padding: 0 0.6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .flow {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .step {
+    flex: 1 1 0;
+  }
+
+  .connector {
+    align-self: center;
+    flex: 0 0 auto;
+    padding: 0 0.5rem;
+  }
+
+  .connectorIconDesktop {
+    display: block;
+  }
+
+  .connectorIconMobile {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .connectorIconDesktop {
+    display: none;
+  }
+
+  .connectorIconMobile {
+    display: block;
+  }
+}

@@ -1,5 +1,5 @@
 .tinted {
-  background: color-mix(in oklab, var(--secondary) 40%, transparent);
+  /* background: color-mix(in oklab, var(--secondary) 40%, transparent); */
   padding: 3.5rem 0;
 }
 .container {
