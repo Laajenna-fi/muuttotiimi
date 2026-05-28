@@ -2,7 +2,8 @@ import type { TextareaHTMLAttributes, CSSProperties } from "react";
 
 const baseStyle: CSSProperties = {
   width: "100%",
-  minHeight: "11.4rem",
+  height: "45px",
+  minHeight: "1rem",
   borderRadius: "0.5rem",
   border: "1px solid var(--border)",
   background: "var(--background)",
@@ -16,6 +17,16 @@ const baseStyle: CSSProperties = {
 export function Textarea({
   style,
   ...props
-}: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea style={{ ...baseStyle, ...style }} {...props} />;
+}: Readonly<TextareaHTMLAttributes<HTMLTextAreaElement>>) {
+  return (
+    <textarea
+      style={{
+        ...baseStyle,
+        ...style,
+        height: baseStyle.height,
+        resize: "none",
+      }}
+      {...props}
+    />
+  );
 }

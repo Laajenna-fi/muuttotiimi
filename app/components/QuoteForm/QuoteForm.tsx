@@ -35,6 +35,8 @@ const STEPS = [
   "Yhteystiedot",
 ];
 
+const SERVICE_OPTIONS = ["Pakkauspalvelut", "Kierrätyspalvelut", "Varastointi"];
+
 export function QuoteForm({
   compact = false,
 }: Readonly<{ compact?: boolean }>) {
@@ -47,7 +49,9 @@ export function QuoteForm({
   const [from, setFrom] = useState<AddressBlock>(emptyAddress);
   const [to, setTo] = useState<AddressBlock>(emptyAddress);
   const [movingDate, setMovingDate] = useState("");
-  const [volume, setVolume] = useState("");
+  const [moveType, setMoveType] = useState("");
+  const [tavaroidenMaara, setTavaroidenMaara] = useState("");
+  const [services, setServices] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -70,7 +74,9 @@ export function QuoteForm({
     setFrom(emptyAddress);
     setTo(emptyAddress);
     setMovingDate("");
-    setVolume("");
+    setMoveType("");
+    setTavaroidenMaara("");
+    setServices([]);
     setNotes("");
     setName("");
     setEmail("");
@@ -102,7 +108,7 @@ export function QuoteForm({
       );
     }
     if (i === 2) {
-      return Boolean(movingDate && volume);
+      return Boolean(movingDate && moveType && tavaroidenMaara);
     }
     if (i === 3) {
       return Boolean(name && email && phone);
@@ -126,11 +132,20 @@ export function QuoteForm({
     return true;
   };
 
+  const toggleService = (service: string, checked: boolean) => {
+    setServices((current) =>
+      checked
+        ? [...current, service]
+        : current.filter((item) => item !== service),
+    );
+  };
+
   const buildSubmission = () => ({
     "Mistä:": from,
     "Minne:": to,
     "Muuttopäivä:": movingDate,
-    "Tavaroiden määrä:": volume,
+    "Lisäpalvelut:": services.join(", "),
+    "Tavaroiden määrä:": tavaroidenMaara,
     "Lisätiedot:": notes,
     "Nimi:": name,
     "Sähköposti:": email,
@@ -265,20 +280,50 @@ export function QuoteForm({
             />
           </div>
           <div className={styles.field}>
-            <Label htmlFor="volume">Tavaroiden määrä*</Label>
+            <Label htmlFor="moveType">Muuttotyyppi*</Label>
             <select
-              id="volume"
+              id="moveType"
               className={styles.select}
               data-step={2}
               required
-              value={volume}
-              onChange={(e) => setVolume(e.target.value)}
+              value={moveType}
+              onChange={(e) => setMoveType(e.target.value)}
+            >
+              <option value="">Valitse</option>
+              <option>Kotimuutto</option>
+              <option>Yritysmuutto</option>
+            </select>
+          </div>
+          <div className={styles.field}>
+            <Label htmlFor="tavaroidenMaara">Tavaroiden määrä*</Label>
+            <select
+              id="tavaroidenMaara"
+              className={styles.select}
+              data-step={2}
+              required
+              value={tavaroidenMaara}
+              onChange={(e) => setTavaroidenMaara(e.target.value)}
             >
               <option value="">Valitse</option>
               <option>Vähän (yksiö)</option>
               <option>Keskiverto (2–3 h)</option>
               <option>Paljon (4+ h)</option>
             </select>
+          </div>
+          <div className={styles.field}>
+            <Label>Lisäpalvelut</Label>
+            <div className={styles.serviceGrid}>
+              {SERVICE_OPTIONS.map((service) => (
+                <label key={service} className={styles.serviceOption}>
+                  <input
+                    type="checkbox"
+                    checked={services.includes(service)}
+                    onChange={(e) => toggleService(service, e.target.checked)}
+                  />
+                  <span>{service}</span>
+                </label>
+              ))}
+            </div>
           </div>
           <div className={styles.field}>
             <Label htmlFor="notes">Lisätietoja</Label>
@@ -288,7 +333,7 @@ export function QuoteForm({
               rows={4}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Esim. pianoja, kassakaappeja, hauraita esineitä…"
+              placeholder="Esim. kassakaappeja, hauraita esineitä…"
             />
           </div>
         </div>
@@ -353,6 +398,7 @@ export function QuoteForm({
             </select>
           </div>
 
+          <div className={styles.spacer} />
           <div className={styles.spacer} />
           <div className={styles.spacer} />
           <div className={styles.spacer} />
