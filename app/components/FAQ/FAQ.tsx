@@ -8,6 +8,14 @@ import styles from "./FAQ.module.css";
 
 const faqs = [
   {
+    q: "Millä alueilla teette muuttoja?",
+    a: "Teemme kotimuuttoja ja yritysmuuttoja koko pääkaupunkiseudulla: Helsinki, Espoo, Vantaa ja Kauniainen sekä lähikunnat kuten Kirkkonummi, Sipoo, Tuusula ja Järvenpää. Myös pidemmät kotimaan muutot onnistuvat sopimuksen mukaan – kysy edullinen muuttopalvelu omalle reitillesi.",
+  },
+  {
+    q: "Saako muuttopalvelusta kotitalousvähennyksen?",
+    a: "Kyllä. Muuttopalvelumme työn osuus on kotitalousvähennyskelpoinen, kun muutto tehdään kotitalouteen. Vähennys pienentää muuton lopullista hintaa merkittävästi. Saat laskun erittelyn, josta verottajan edellyttämä työn osuus käy ilmi.",
+  },
+  {
     q: "Mitä eri maksutapoja tarjoamme?",
     a: "Maksutapoina on muun muassa MobilePay tai lasku. Laskulla maksaminen edellyttää kunnossa olevia luottotietoja, koska luottotiedot tarkistetaan. Jos muuton tilaaja on yritys, tarvitsemme y-tunnuksen sekä tarkat laskutustiedot.",
   },
@@ -29,11 +37,28 @@ const faqs = [
   },
 ];
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.a,
+    },
+  })),
+};
+
 export function FAQ() {
   return (
     <section id="faq" className={styles.section}>
       <div className={styles.container}>
-        <h2 className={styles.heading}>Usein kysyttyä</h2>
+        <h2 className={styles.heading}>Usein kysyttyä muuttopalvelusta</h2>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
         <Accordion type="single" collapsible>
           {faqs.map((f, i) => (
             <AccordionItem key={i} value={`item-${i}`}>

@@ -6,26 +6,26 @@ export function About() {
     <section id="meista" className={styles.section}>
       <div className={styles.grid}>
         <div className={styles.copy}>
-          <h2 className={styles.heading}>Meistä</h2>
+          <h2 className={styles.heading}>Meistä — muuttofirma pääkaupunkiseudulla</h2>
           <p className={styles.text}>
-            Muuttotiimi on perustettu vuonna 2018 helpottamaan tavallisten
-            ihmisten arkea. Emme myy hifistelyä — myymme rehellistä työtä
-            reiluun hintaan. Tiimimme koostuu kokeneista muuttomiehistä ja
-            ‑naisista, jotka tietävät miten hauras kaappi nostetaan portaissa
-            kolhuitta.
+            Muuttotiimi on pääkaupunkiseudulla toimiva muuttofirma, joka on
+            perustettu vuonna 2018 helpottamaan tavallisten ihmisten arkea. Emme
+            myy hifistelyä — myymme rehellistä muuttotyötä reiluun hintaan.
+            Tiimimme koostuu kokeneista muuttomiehistä ja ‑naisista, jotka
+            tietävät miten hauras kaappi nostetaan portaissa kolhuitta.
           </p>
           <ul className={styles.list}>
             <li className={styles.listItem}>
               <CheckCircle2 className={styles.listIcon} /> Yli 2 000
-              onnistunutta muuttoa
+              onnistunutta muuttoa pääkaupunkiseudulla
             </li>
             <li className={styles.listItem}>
               <CheckCircle2 className={styles.listIcon} /> Keskiarvio 4,9/5
               asiakasarvioissa
             </li>
             <li className={styles.listItem}>
-              <CheckCircle2 className={styles.listIcon} /> Vastuuvakuutus aina
-              mukana
+              <CheckCircle2 className={styles.listIcon} /> Vastuuvakuutus ja
+              kotitalousvähennys aina mukana
             </li>
           </ul>
         </div>
