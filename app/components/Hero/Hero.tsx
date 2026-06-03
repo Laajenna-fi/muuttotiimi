@@ -12,13 +12,13 @@ export function Hero() {
             piilokuluja
           </span> */}
           <h1 className={styles.title}>
-            Muutto sujuu, kun homman hoitaa{" "}
-            <span className={styles.accent}>Muuttotiimi</span>.
+            Edullinen muuttopalvelu pääkaupunkiseudulla — muutto sujuu, kun
+            homman hoitaa <span className={styles.accent}>Muuttotiimi</span>.
           </h1>
           <p className={styles.lead}>
-            Edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla
-            kotitalouksille ja yityksille. Pakkaamme, kannamme ja kuljetamme —
-            sinä saat avaimet käteen ‑palvelun ilman yllätyksiä.
+            Luotettava ja edullinen muuttopalvelu kotitalouksille ja yrityksille
+            Helsingissä, Espoossa ja Vantaalla. Pakkaamme, kannamme ja
+            kuljetamme — saat avaimet käteen ‑muuton ilman yllätyksiä.
           </p>
           <div className={styles.actions}>
             <a href="tel:+358401234567" className={styles.primaryBtn}>
@@ -34,14 +34,15 @@ export function Hero() {
           <div className={styles.benefits}>
             <span className={styles.benefit}>
               <CheckCircle2 className={styles.benefitIcon} /> Vakuutettu
-              kuljetus
+              muuttokuljetus
             </span>
             <span className={styles.benefit}>
-              <CheckCircle2 className={styles.benefitIcon} /> Kiinteä hinta
+              <CheckCircle2 className={styles.benefitIcon} /> Kiinteä hinta, ei
+              piilokuluja
             </span>
             <span className={styles.benefit}>
-              <CheckCircle2 className={styles.benefitIcon} /> Y-tunnus &
-              ennakkoperintä
+              <CheckCircle2 className={styles.benefitIcon} /> Kotitalousvähennys
+              & Y-tunnus
             </span>
           </div>
         </div>

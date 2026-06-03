@@ -13,17 +13,17 @@ const steps = [
   {
     icon: ClipboardList,
     title: "1. Tarjous",
-    text: "Kerro muuton tiedot, lähetämme kiinteän hinnan.",
+    text: "Kerro muuton tiedot, lähetämme kiinteän hinnan muuttopalvelusta.",
   },
   {
     icon: CalendarCheck,
     title: "2. Sovitaan aika",
-    text: "Valitset sopivan päivän kalenterista.",
+    text: "Valitset sopivan muuttopäivän kalenterista.",
   },
   {
     icon: Boxes,
     title: "3. Pakkaus & kuljetus",
-    text: "Hoidamme kaiken huolellisesti puolestasi.",
+    text: "Hoidamme pakkauksen ja muuttokuljetuksen huolellisesti puolestasi.",
   },
   {
     icon: Home,
@@ -38,7 +38,7 @@ export function Process() {
       <div className={styles.container}>
         <div className={styles.header}>
           <p className={styles.kicker}>Prosessi</p>
-          <h2 className={styles.heading}>Näin muutto etenee</h2>
+          <h2 className={styles.heading}>Näin edullinen muutto etenee</h2>
         </div>
         <div className={styles.flow}>
           {steps.map((step, index) => (

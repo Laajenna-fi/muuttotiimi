@@ -13,7 +13,8 @@ export function Footer() {
             Muuttotiimi
           </div>
           <p className={styles.text}>
-            Edullinen muuttoapu pääkaupunkiseudulla. Y-tunnus 1234567-8.
+            Edullinen ja luotettava muuttopalvelu ja muuttoapu
+            pääkaupunkiseudulla — Helsinki, Espoo ja Vantaa. Y-tunnus 1234567-8.
           </p>
         </div>
         <div className={styles.textColumn}>
@@ -32,7 +33,9 @@ export function Footer() {
               ),
             )}
           </div>
-          <p className={styles.smallText}>Kotitalousvähennyskelpoinen.</p>
+          <p className={styles.smallText}>
+            Kotitalousvähennyskelpoinen muuttopalvelu.
+          </p>
         </div>
       </div>
       <div className={styles.copyright}>

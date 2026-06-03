@@ -5,22 +5,22 @@ const items = [
   {
     icon: Home,
     title: "Kotimuutot",
-    text: "Yksiöistä omakotitaloihin pääkaupunkiseudulla.",
+    text: "Kotimuutto yksiöistä omakotitaloihin Helsingissä, Espoossa ja Vantaalla.",
   },
   {
     icon: Truck,
     title: "Yritysmuutot",
-    text: "Toimisto- ja liiketilamuutot ilta- ja viikonloppuaikoina.",
+    text: "Yritys- ja toimistomuutot ilta- ja viikonloppuaikoina ilman katkoja liiketoimintaan.",
   },
   {
     icon: Boxes,
     title: "Pakkauspalvelu",
-    text: "Pakkaamme tavarasi turvallisesti ja merkitsemme laatikot.",
+    text: "Pakkaamme tavarasi turvallisesti muuttolaatikoihin ja merkitsemme laatikot.",
   },
   {
     icon: PackageCheck,
     title: "Purkupalvelu",
-    text: "Purkamme tavarat uudessa kodissa haluttuihin paikkoihin.",
+    text: "Purkamme ja kuljetamme tavarat uudessa kodissa haluttuihin paikkoihin.",
   },
 ];
 
@@ -28,7 +28,7 @@ export function Services() {
   return (
     <section id="palvelut" className={styles.tinted}>
       <div className={styles.container}>
-        <h2 className={styles.heading}>Palvelut</h2>
+        <h2 className={styles.heading}>Muuttopalvelut pääkaupunkiseudulla</h2>
         <div className={styles.cards4}>
           {items.map((i) => (
             <div key={i.title} className={styles.card}>
