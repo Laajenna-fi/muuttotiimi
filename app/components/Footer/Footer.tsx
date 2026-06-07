@@ -1,5 +1,6 @@
 import { Truck } from "lucide-react";
 import styles from "./Footer.module.css";
+import { site } from "../../lib/site";
 
 export function Footer() {
   return (
@@ -14,7 +15,8 @@ export function Footer() {
           </div>
           <p className={styles.text}>
             Edullinen ja luotettava muuttopalvelu ja muuttoapu
-            pääkaupunkiseudulla — Helsinki, Espoo ja Vantaa. Y-tunnus 1234567-8.
+            pääkaupunkiseudulla — Helsinki, Espoo ja Vantaa. {site.legalName},
+            Y-tunnus {site.businessId}.
           </p>
         </div>
         <div className={styles.textColumn}>
@@ -39,7 +41,7 @@ export function Footer() {
         </div>
       </div>
       <div className={styles.copyright}>
-        © {new Date().getFullYear()} Muuttotiimi Oy
+        © {new Date().getFullYear()} {site.name} — {site.legalName}
       </div>
     </footer>
   );

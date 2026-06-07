@@ -5,7 +5,7 @@ export const SITE_URL = "https://www.muuttotiimi.fi";
 
 export const site = {
   name: "Muuttotiimi",
-  legalName: "Muuttotiimi Oy",
+  legalName: "Renovim Oy",
   url: SITE_URL,
   // Short, keyword-rich tagline used across metadata.
   tagline: "Edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla",
@@ -16,7 +16,7 @@ export const site = {
   phone: "+358401234567",
   phoneDisplay: "040 123 4567",
   email: "info@muuttotiimi.fi",
-  businessId: "1234567-8",
+  businessId: "3209078-4",
   priceRange: "€€",
   // Primary brand colour (matches --primary in globals.css).
   themeColor: "#2f5fd8",
