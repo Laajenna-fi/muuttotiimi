@@ -1,6 +1,7 @@
 import { Phone, Sparkles, CheckCircle2, Mail } from "lucide-react";
 import styles from "./Hero.module.css";
 import { QuoteForm } from "../QuoteForm/QuoteForm";
+import { site } from "../../lib/site";
 
 export function Hero() {
   return (
@@ -21,14 +22,15 @@ export function Hero() {
             kuljetamme — saat avaimet käteen ‑muuton ilman yllätyksiä.
           </p>
           <div className={styles.actions}>
-            <a href="tel:+358401234567" className={styles.primaryBtn}>
-              <Phone className={styles.actionIcon} /> {"\u00A0"} +358401234567
+            <a href={`tel:${site.phone}`} className={styles.primaryBtn}>
+              <Phone className={styles.actionIcon} /> {"\u00A0"}{" "}
+              {site.phoneDisplay}
             </a>
             <a
-              href="mailto:info@muuttotiimi.fi"
+              href={`mailto:${site.email}`}
               className={styles.secondaryBtn}
             >
-              <Mail className={styles.actionIcon} /> info@muuttotiimi.fi
+              <Mail className={styles.actionIcon} /> {site.email}
             </a>
           </div>
           <div className={styles.benefits}>

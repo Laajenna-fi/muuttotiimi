@@ -13,8 +13,8 @@ export const site = {
     "Muuttotiimi on edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla. " +
     "Hoidamme kotimuutot, yritysmuutot, pakkauspalvelun ja muuttokuljetukset " +
     "Helsingissä, Espoossa ja Vantaalla – kiinteällä hinnalla ja kotitalousvähennyksellä.",
-  phone: "+358401234567",
-  phoneDisplay: "040 123 4567",
+  phone: "+358449778188",
+  phoneDisplay: "+358 44 977 8188",
   email: "info@muuttotiimi.fi",
   businessId: "3209078-4",
   priceRange: "€€",

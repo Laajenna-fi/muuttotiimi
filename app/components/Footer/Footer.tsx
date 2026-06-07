@@ -21,8 +21,8 @@ export function Footer() {
         </div>
         <div className={styles.textColumn}>
           <div className={styles.label}>Yhteys</div>
-          <p className={styles.contactLine}>040 123 4567</p>
-          <p>info@muuttotiimi.fi</p>
+          <p className={styles.contactLine}>{site.phoneDisplay}</p>
+          <p>{site.email}</p>
         </div>
         <div className={styles.textColumn}>
           <div className={styles.label}>Maksutavat</div>
