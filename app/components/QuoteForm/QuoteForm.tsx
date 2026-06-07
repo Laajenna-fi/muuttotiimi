@@ -173,7 +173,7 @@ export function QuoteForm({
         setSubmitError("");
 
         try {
-          const res = await fetch("https://formspree.io/f/xdajprlb", {
+          const res = await fetch("https://formspree.io/f/xaqzevno", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
