@@ -1,6 +1,7 @@
 import { Truck } from "lucide-react";
 import styles from "./Footer.module.css";
 import { site } from "../../lib/site";
+import Link from "next/link";
 
 export function Footer() {
   return (
@@ -41,7 +42,16 @@ export function Footer() {
         </div>
       </div>
       <div className={styles.copyright}>
-        © {new Date().getFullYear()} {site.name} — {site.legalName}
+        © {new Date().getFullYear()} {site.name} — {site.legalName} —
+        Rakentanut:{" "}
+        <Link
+          href="https://laajenna.fi"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ textDecoration: "underline", color: "blue" }}
+        >
+          Laajenna.fi
+        </Link>
       </div>
     </footer>
   );
