@@ -6,7 +6,9 @@ export function About() {
     <section id="meista" className={styles.section}>
       <div className={styles.grid}>
         <div className={styles.copy}>
-          <h2 className={styles.heading}>Meistä — muuttofirma pääkaupunkiseudulla</h2>
+          <h2 className={styles.heading}>
+            Meistä — muuttofirma pääkaupunkiseudulla
+          </h2>
           <p className={styles.text}>
             Muuttotiimi on pääkaupunkiseudulla toimiva muuttofirma, joka on
             perustettu vuonna 2018 helpottamaan tavallisten ihmisten arkea. Emme
@@ -31,7 +33,7 @@ export function About() {
         </div>
         <div className={styles.statsGrid}>
           {[
-            { n: "2 000+", l: "Muuttoa" },
+            { n: "1 000+", l: "Muuttoa" },
             { n: "4,9★", l: "Arvio" },
             { n: "6 v", l: "Kokemusta" },
           ].map((s) => (
