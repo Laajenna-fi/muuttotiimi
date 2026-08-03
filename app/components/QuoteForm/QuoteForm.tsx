@@ -7,6 +7,7 @@ import { Label } from "../ui/label";
 import { Textarea } from "../ui/textarea";
 import { ChevronLeft, ChevronRight, CheckCircle2, Check } from "lucide-react";
 import styles from "./QuoteForm.module.css";
+import { useForm, ValidationError } from "@formspree/react";
 
 type AddressBlock = {
   housingType: string;
@@ -41,9 +42,6 @@ export function QuoteForm({
   compact = false,
 }: Readonly<{ compact?: boolean }>) {
   const [step, setStep] = useState(0);
-  const [sent, setSent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
   const formRef = useRef<HTMLFormElement | null>(null);
 
   const [from, setFrom] = useState<AddressBlock>(emptyAddress);
@@ -58,6 +56,18 @@ export function QuoteForm({
   const [phone, setPhone] = useState("");
   const [referral, setReferral] = useState("");
 
+  const [state, handleSubmit] = useForm("xaqzevno");
+  const formError = state.errors?.getFormErrors()[0]?.message;
+
+  if (state.succeeded) {
+    return (
+      <p className={styles.confirm}>
+        <CheckCircle2 className={styles.confirmIcon} /> Kiitos! Olemme pian
+        yhteydessä.
+      </p>
+    );
+  }
+
   const isLast = step === STEPS.length - 1;
   const next = () => setStep((s) => Math.min(s + 1, STEPS.length - 1));
   const prev = () => setStep((s) => Math.max(s - 1, 0));
@@ -65,24 +75,9 @@ export function QuoteForm({
   if (isLast) {
     submitLabel = "Lähetä tarjouspyyntö";
   }
-  if (submitting) {
+  if (state.submitting) {
     submitLabel = "Lähetetään...";
   }
-
-  const resetForm = () => {
-    setStep(0);
-    setFrom(emptyAddress);
-    setTo(emptyAddress);
-    setMovingDate("");
-    setMoveType("");
-    setTavaroidenMaara("");
-    setServices([]);
-    setNotes("");
-    setName("");
-    setEmail("");
-    setPhone("");
-    setReferral("");
-  };
 
   const isStepComplete = (i: number) => {
     if (i === 0) {
@@ -140,18 +135,37 @@ export function QuoteForm({
     );
   };
 
-  const buildSubmission = () => ({
-    "Mistä:": from,
-    "Minne:": to,
-    "Muuttopäivä:": movingDate,
-    "Lisäpalvelut:": services.join(", "),
-    "Tavaroiden määrä:": tavaroidenMaara,
-    "Lisätiedot:": notes,
-    "Nimi:": name,
-    "Sähköposti:": email,
-    "Puhelin:": phone,
-    "Mistä kuulit:": referral,
-  });
+  const buildSubmissionData = () => {
+    const submission = new FormData();
+
+    submission.append("fromHousingType", from.housingType);
+    submission.append("fromSquareMeters", from.squareMeters);
+    submission.append("fromFloor", from.floor);
+    submission.append("fromElevator", from.elevator);
+    submission.append("fromStreet", from.street);
+    submission.append("fromCity", from.city);
+    submission.append("fromPostalCode", from.postalCode);
+
+    submission.append("toHousingType", to.housingType);
+    submission.append("toSquareMeters", to.squareMeters);
+    submission.append("toFloor", to.floor);
+    submission.append("toElevator", to.elevator);
+    submission.append("toStreet", to.street);
+    submission.append("toCity", to.city);
+    submission.append("toPostalCode", to.postalCode);
+
+    submission.append("movingDate", movingDate);
+    submission.append("moveType", moveType);
+    submission.append("tavaroidenMaara", tavaroidenMaara);
+    submission.append("services", services.join(", "));
+    submission.append("notes", notes);
+    submission.append("name", name);
+    submission.append("email", email);
+    submission.append("phone", phone);
+    submission.append("referral", referral);
+
+    return submission;
+  };
 
   return (
     <form
@@ -169,35 +183,7 @@ export function QuoteForm({
           return;
         }
 
-        setSubmitting(true);
-        setSubmitError("");
-
-        try {
-          const res = await fetch("https://formspree.io/f/xaqzevno", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify(buildSubmission()),
-          });
-
-          if (res.ok) {
-            setSent(true);
-            resetForm();
-          } else {
-            const body = await res.json().catch(() => null);
-            setSubmitError(
-              body?.error || "Virhe lähettäessä viestiä. Yritä uudelleen.",
-            );
-          }
-        } catch {
-          setSubmitError(
-            "Virhe lähettäessä viestiä. Tarkista internet-yhteys.",
-          );
-        } finally {
-          setSubmitting(false);
-        }
+        await handleSubmit(buildSubmissionData());
       }}
     >
       {/* Step balls */}
@@ -250,6 +236,7 @@ export function QuoteForm({
           stepIndex={0}
           legend="Nykyinen asunto"
           addressLegend="Nykyinen osoite"
+          namePrefix="from"
           value={from}
           onChange={setFrom}
         />
@@ -260,6 +247,7 @@ export function QuoteForm({
           stepIndex={1}
           legend="Uusi asunto"
           addressLegend="Uusi osoite"
+          namePrefix="to"
           value={to}
           onChange={setTo}
         />
@@ -272,6 +260,7 @@ export function QuoteForm({
             <Label htmlFor="movingDate">Muuttopäivä*</Label>
             <Input
               id="movingDate"
+              name="movingDate"
               type="date"
               data-step={2}
               required
@@ -283,6 +272,7 @@ export function QuoteForm({
             <Label htmlFor="moveType">Muuttotyyppi*</Label>
             <select
               id="moveType"
+              name="moveType"
               className={styles.select}
               data-step={2}
               required
@@ -298,6 +288,7 @@ export function QuoteForm({
             <Label htmlFor="tavaroidenMaara">Tavaroiden määrä*</Label>
             <select
               id="tavaroidenMaara"
+              name="tavaroidenMaara"
               className={styles.select}
               data-step={2}
               required
@@ -317,6 +308,7 @@ export function QuoteForm({
                 <label key={service} className={styles.serviceOption}>
                   <input
                     type="checkbox"
+                    name="services"
                     checked={services.includes(service)}
                     onChange={(e) => toggleService(service, e.target.checked)}
                   />
@@ -329,6 +321,7 @@ export function QuoteForm({
             <Label htmlFor="notes">Lisätietoja</Label>
             <Textarea
               id="notes"
+              name="notes"
               data-step={2}
               rows={4}
               value={notes}
@@ -346,6 +339,7 @@ export function QuoteForm({
             <Label htmlFor="name">Nimi*</Label>
             <Input
               id="name"
+              name="name"
               required
               data-step={3}
               value={name}
@@ -357,6 +351,7 @@ export function QuoteForm({
             <Label htmlFor="email">Sähköposti*</Label>
             <Input
               id="email"
+              name="email"
               type="email"
               required
               data-step={3}
@@ -364,11 +359,17 @@ export function QuoteForm({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nimi@osoite.fi"
             />
+            <ValidationError
+              prefix="Sähköposti"
+              field="email"
+              errors={state.errors}
+            />
           </div>
           <div className={styles.field}>
             <Label htmlFor="phone">Puhelin*</Label>
             <Input
               id="phone"
+              name="phone"
               type="tel"
               required
               data-step={3}
@@ -384,6 +385,7 @@ export function QuoteForm({
             <Label htmlFor="referral">Mistä kuulit meistä</Label>
             <select
               id="referral"
+              name="referral"
               className={styles.select}
               data-step={3}
               value={referral}
@@ -421,20 +423,17 @@ export function QuoteForm({
         ) : (
           <span />
         )}
-        <Button type="submit" className={styles.nextBtn}>
+        <Button
+          type="submit"
+          className={styles.nextBtn}
+          disabled={state.submitting}
+        >
           {submitLabel}
           {!isLast && <ChevronRight className={styles.btnIcon} />}
         </Button>
       </div>
 
-      {submitError && <p className={styles.confirm}>{submitError}</p>}
-
-      {sent && (
-        <p className={styles.confirm}>
-          <CheckCircle2 className={styles.confirmIcon} /> Kiitos! Olemme pian
-          yhteydessä.
-        </p>
-      )}
+      {formError && <p className={styles.confirm}>{formError}</p>}
     </form>
   );
 }
@@ -443,12 +442,14 @@ function AddressFields({
   stepIndex,
   legend,
   addressLegend,
+  namePrefix,
   value,
   onChange,
 }: Readonly<{
   stepIndex: number;
   legend: string;
   addressLegend: string;
+  namePrefix: string;
   value: AddressBlock;
   onChange: (v: AddressBlock) => void;
 }>) {
@@ -463,6 +464,7 @@ function AddressFields({
         <Label htmlFor="housingType">Asuntotyyppi*</Label>
         <select
           id="housingType"
+          name={`${namePrefix}HousingType`}
           data-step={stepIndex}
           required
           className={styles.select}
@@ -482,6 +484,7 @@ function AddressFields({
         <Label htmlFor="sqm">Neliöt (m²)*</Label>
         <Input
           id="sqm"
+          name={`${namePrefix}SquareMeters`}
           data-step={stepIndex}
           required
           type="number"
@@ -495,6 +498,7 @@ function AddressFields({
           <Label htmlFor="floor">Kerros*</Label>
           <Input
             id="floor"
+            name={`${namePrefix}Floor`}
             data-step={stepIndex}
             required
             type="number"
@@ -513,6 +517,7 @@ function AddressFields({
           <Label htmlFor="elevator">Hissi*</Label>
           <select
             id="elevator"
+            name={`${namePrefix}Elevator`}
             data-step={stepIndex}
             required
             className={styles.select}
@@ -531,6 +536,7 @@ function AddressFields({
       <div className={styles.field}>
         <Input
           placeholder="Katuosoite*"
+          name={`${namePrefix}Street`}
           data-step={stepIndex}
           required
           value={value.street}
@@ -541,6 +547,7 @@ function AddressFields({
         <div className={styles.field}>
           <Input
             placeholder="Kaupunki*"
+            name={`${namePrefix}City`}
             data-step={stepIndex}
             required
             value={value.city}
@@ -550,6 +557,7 @@ function AddressFields({
         <div className={styles.field}>
           <Input
             placeholder="Postinumero*"
+            name={`${namePrefix}PostalCode`}
             data-step={stepIndex}
             required
             value={value.postalCode}
