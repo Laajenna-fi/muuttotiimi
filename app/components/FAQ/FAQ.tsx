@@ -20,7 +20,7 @@ const generalFaqs: FaqItem[] = [
   },
   {
     q: "Saako muuttopalvelusta kotitalousvähennyksen?",
-    a: "Muuttotyöstä ei saa kotitalousvähennystä. Verohallinnon ohjeen mukaan tavaroiden pakkaaminen, kantaminen ja kuljettaminen sekä vanhojen huonekalujen purkaminen ja kokoaminen muuton yhteydessä eivät ole vähennyskelpoisia. Vanhan ja uuden asunnon siivouksesta vähennyksen voi sen sijaan saada. Tarkista ajantasaiset ehdot osoitteesta vero.fi.",
+    a: "Muuttotyöstä ei saa kotitalousvähennystä. Verohallinnon ohjeen mukaan tavaroiden kantaminen ja kuljettaminen sekä vanhojen huonekalujen purkaminen ja kokoaminen muuton yhteydessä eivät ole vähennyskelpoisia. Vanhan ja uuden asunnon siivouksesta vähennyksen voi sen sijaan saada. Tarkista ajantasaiset ehdot osoitteesta vero.fi.",
   },
   {
     q: "Mitä eri maksutapoja tarjoamme?",
@@ -28,7 +28,7 @@ const generalFaqs: FaqItem[] = [
   },
   {
     q: "Miten tavarat pitää valmistella?",
-    a: "Tärkeintä on, että irtaimisto on pakattu esimerkiksi muuttolaatikoihin, banaanilaatikoihin tai säkkeihin, jotta tavarat on helppo siirtää. Kaikki siirrettävät huonekalut pitää olla tyhjennettyjä ja siirtovalmiita, ellei purkamisesta ole erikseen sovittu. Suosittelemme pakkaamaan tavarat kestäviin ja pinottaviin muuttolaatikoihin sekä suojaamaan herkästi vaurioituvat esineet, kuten television tai vaalean sohvan. Jos huonekalun pystyy purkamaan osiin, se nopeuttaa ja helpottaa muuttoa.",
+    a: "Pakkaat tavarat itse ennen muuttopäivää. Tärkeintä on, että irtaimisto on pakattu esimerkiksi muuttolaatikoihin, banaanilaatikoihin tai säkkeihin, jotta tavarat on helppo siirtää. Kaikki siirrettävät huonekalut pitää olla tyhjennettyjä ja siirtovalmiita, ellei purkamisesta ole erikseen sovittu. Suosittelemme pakkaamaan tavarat kestäviin ja pinottaviin muuttolaatikoihin sekä suojaamaan herkästi vaurioituvat esineet, kuten television tai vaalean sohvan. Jos huonekalun pystyy purkamaan osiin, se nopeuttaa ja helpottaa muuttoa.",
   },
   {
     q: "Mitä emme muuta?",

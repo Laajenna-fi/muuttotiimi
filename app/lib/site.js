@@ -67,7 +67,6 @@ export const site = {
     "kotimuutto",
     "yritysmuutto",
     "toimistomuutto",
-    "pakkauspalvelu",
     "purkupalvelu",
     "muuttokuljetus",
     "muuttolaatikot",
@@ -77,6 +76,5 @@ export const site = {
     "muuttopalvelu Vantaa",
     "muuttopalvelu Kirkkonummi",
     "muutto pääkaupunkiseutu",
-    "avaimet käteen muutto",
   ],
 };

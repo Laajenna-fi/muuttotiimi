@@ -124,7 +124,6 @@ const jsonLd = {
     "Kotimuutto",
     "Yritysmuutto",
     "Toimistomuutto",
-    "Pakkauspalvelu",
     "Purkupalvelu",
     "Muuttokuljetus",
   ],

@@ -13,8 +13,8 @@ const defaultTitle = (
 
 const defaultLead =
   "Luotettava ja edullinen muuttopalvelu kotitalouksille ja yrityksille " +
-  "Helsingissä, Espoossa, Vantaalla ja Kirkkonummella. Pakkaamme, kannamme ja " +
-  "kuljetamme — saat avaimet käteen ‑muuton ilman yllätyksiä.";
+  "Helsingissä, Espoossa, Vantaalla ja Kirkkonummella. Kannamme ja " +
+  "kuljetamme tavarasi perille ilman yllätyksiä.";
 
 export function Hero({
   title = defaultTitle,

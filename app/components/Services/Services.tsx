@@ -1,4 +1,4 @@
-import { Home, Truck, Boxes, PackageCheck } from "lucide-react";
+import { Home, Truck, PackageCheck } from "lucide-react";
 import styles from "../Section/Section.module.css";
 
 const items = [
@@ -11,11 +11,6 @@ const items = [
     icon: Truck,
     title: "Yritysmuutot",
     text: "Yritys- ja toimistomuutot ilta- ja viikonloppuaikoina ilman katkoja liiketoimintaan.",
-  },
-  {
-    icon: Boxes,
-    title: "Pakkauspalvelu",
-    text: "Pakkaamme tavarasi turvallisesti muuttolaatikoihin ja merkitsemme laatikot.",
   },
   {
     icon: PackageCheck,

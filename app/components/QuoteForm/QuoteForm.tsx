@@ -36,7 +36,7 @@ const STEPS = [
   "Yhteystiedot",
 ];
 
-const SERVICE_OPTIONS = ["Pakkauspalvelut", "Kierrätyspalvelut", "Varastointi"];
+const SERVICE_OPTIONS = ["Kierrätyspalvelut", "Varastointi"];
 
 export function QuoteForm({
   compact = false,

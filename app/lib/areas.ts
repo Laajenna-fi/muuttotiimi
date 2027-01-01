@@ -25,7 +25,7 @@ export const areas: Area[] = [
     inCity: "Helsingissä",
     title: `Muuttopalvelu Helsinki ${priceFromText}`,
     description:
-      `Edullinen muuttopalvelu Helsingissä: kotimuutot, yritysmuutot ja pakkaus kantakaupungista lähiöihin. Muutot ${priceFromText}, kiinteä hinta. Pyydä tarjous!`,
+      `Edullinen muuttopalvelu Helsingissä: kotimuutot ja yritysmuutot kantakaupungista lähiöihin. Muutot ${priceFromText}, kiinteä hinta. Pyydä tarjous!`,
     lead: "Kotimuutot ja yritysmuutot koko Helsingissä, Kallion hissittömistä taloista Vuosaaren kerrostaloihin. Kerro muuton tiedot, niin saat kiinteän hinnan etukäteen.",
     districtsIntro:
       "Helsingissä muuton sujuvuus riippuu paljon siitä, missä päin kaupunkia asut. Kantakaupungissa työn tahdin määräävät portaat, pienet hissit ja kadunvarsipysäköinti. Lähiöissä auto pääsee usein lähemmäs ovea, mutta matkaa kertyy enemmän. Huomioimme tämän jo tarjouksessa. Teemme muuttoja muun muassa näillä alueilla:",
@@ -77,8 +77,8 @@ export const areas: Area[] = [
     inCity: "Espoossa",
     title: `Muuttopalvelu Espoo ${priceFromText}`,
     description:
-      `Edullinen muuttopalvelu Espoossa: kotimuutot, yritysmuutot ja pakkaus Leppävaarasta Espoonlahteen. Muutot ${priceFromText}, kiinteä hinta. Pyydä tarjous!`,
-    lead: "Luotettava muuttoapu Espoossa kerrostaloon, rivitaloon ja omakotitaloon. Pakkaamme, kannamme ja kuljetamme, ja tiedät hinnan ennen muuttopäivää.",
+      `Edullinen muuttopalvelu Espoossa: kotimuutot ja yritysmuutot Leppävaarasta Espoonlahteen. Muutot ${priceFromText}, kiinteä hinta. Pyydä tarjous!`,
+    lead: "Luotettava muuttoapu Espoossa kerrostaloon, rivitaloon ja omakotitaloon. Kannamme ja kuljetamme tavarasi, ja tiedät hinnan ennen muuttopäivää.",
     districtsIntro:
       "Espoossa ei ole yhtä keskustaa vaan viisi kaupunkikeskusta, ja asuminen vaihtelee Otaniemen opiskelija-asunnoista suuriin omakotitaloihin. Siksi kaksi Espoon sisäistä muuttoa voi olla hyvin erilaisia: yksiö siirtyy nopeasti, mutta omakotitalossa tavaraa löytyy myös autotallista, varastosta ja pihalta. Teemme muuttoja muun muassa näillä alueilla:",
     districts: [
@@ -103,7 +103,7 @@ export const areas: Area[] = [
         text: "Moneen taloyhtiöön ajetaan puomin tai kapean pihatien kautta. Hanki puomin avain tai koodi valmiiksi ja kerro, jos isompi auto ei mahdu oven eteen.",
       },
       {
-        title: "Opiskelijamuutto: pakkaa itse",
+        title: "Opiskelijamuutto: pakkaa valmiiksi",
         text: "Pienen asunnon muutto on edullisin, kun tavarat ovat laatikoissa ja huonekalut purettuina ennen kuin tulemme.",
       },
     ],
@@ -128,7 +128,7 @@ export const areas: Area[] = [
     inCity: "Vantaalla",
     title: `Muuttopalvelu Vantaa ${priceFromText}`,
     description:
-      `Edullinen muuttopalvelu Vantaalla: kotimuutot, yritysmuutot ja pakkaus Tikkurilasta Myyrmäkeen ja Kivistöön. Muutot ${priceFromText}. Pyydä tarjous!`,
+      `Edullinen muuttopalvelu Vantaalla: kotimuutot ja yritysmuutot Tikkurilasta Myyrmäkeen ja Kivistöön. Muutot ${priceFromText}. Pyydä tarjous!`,
     lead: "Muuttofirma Vantaalla koteihin ja yrityksille. Hoidamme muuton Tikkurilasta Myyrmäkeen ja Korsosta Kivistöön kiinteällä, etukäteen sovitulla hinnalla.",
     districtsIntro:
       "Vantaa on leveä kaupunki: lännen Myyrmäestä idän Hakunilaan tai pohjoisen Korsoon on matkaa, vaikka muutto pysyy kaupungin sisällä. Kehä III ja Tuusulanväylä ruuhkautuvat aamuisin ja iltapäivisin, joten lähtöajalla on väliä. Teemme muuttoja muun muassa näillä alueilla:",
@@ -168,8 +168,8 @@ export const areas: Area[] = [
         a: "Kyllä. Kuntarajan ylittävät muutot pääkaupunkiseudulla ovat meille tavallista työtä, ja saat niistäkin kiinteän hinnan.",
       },
       {
-        q: "Saako teiltä pakkausapua Vantaalla?",
-        a: "Saa. Pakkaamme tavarat muuttolaatikoihin ja merkitsemme laatikot. Valitse pakkauspalvelu tarjouslomakkeen lisäpalveluista.",
+        q: "Pitääkö tavarat pakata ennen muuttoa?",
+        a: "Kyllä. Pakkaa irtotavarat laatikoihin ja tyhjennä huonekalut ennen muuttopäivää. Me kannamme ja kuljetamme ne uuteen osoitteeseen.",
       },
     ],
   },
@@ -179,7 +179,7 @@ export const areas: Area[] = [
     inCity: "Kirkkonummella",
     title: `Muuttopalvelu Kirkkonummi ${priceFromText}`,
     description:
-      `Edullinen muuttopalvelu Kirkkonummella: kotimuutot, yritysmuutot ja pakkaus keskustassa, Masalassa ja Veikkolassa. Muutot ${priceFromText}. Pyydä tarjous!`,
+      `Edullinen muuttopalvelu Kirkkonummella: kotimuutot ja yritysmuutot keskustassa, Masalassa ja Veikkolassa. Muutot ${priceFromText}. Pyydä tarjous!`,
     lead: "Muuttoapua Kirkkonummen keskustaan, Masalaan, Veikkolaan ja kyliin. Hoidamme muutot kunnan sisällä sekä Kirkkonummen ja pääkaupunkiseudun välillä kiinteällä hinnalla.",
     districtsIntro:
       "Kirkkonummen suurimmat asuinalueet ovat kunnan keskusta, Masala ja Veikkola, ja niiden ympärillä on useita pienempiä kyliä. Keskustaan ja Masalaan ajetaan Länsiväylän suunnasta, Veikkolaan Turunväylää. Välimatkat ovat pidempiä kuin kaupungissa, joten yksi oikein mitoitettu kuorma on edullisempi kuin kaksi ajoa. Teemme muuttoja muun muassa näillä alueilla:",
