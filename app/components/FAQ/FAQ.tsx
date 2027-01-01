@@ -4,11 +4,16 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../ui/accordion";
+import { priceFromText } from "../../lib/site";
 import styles from "./FAQ.module.css";
 
 type FaqItem = { q: string; a: string };
 
 const generalFaqs: FaqItem[] = [
+  {
+    q: "Paljonko muutto maksaa?",
+    a: `Muutot ${priceFromText}. Lopullinen hinta riippuu asunnon koosta, tavaroiden määrästä, kerroksista, hissistä ja välimatkasta. Saat kiinteän hinnan etukäteen, kun lähetät tarjouspyynnön tai soitat meille.`,
+  },
   {
     q: "Millä alueilla teette muuttoja?",
     a: "Teemme kotimuuttoja ja yritysmuuttoja Helsingissä, Espoossa, Vantaalla, Kirkkonummella ja Kauniaisissa sekä lähikunnissa, kuten Sipoossa, Tuusulassa ja Järvenpäässä. Myös pidemmät kotimaan muutot onnistuvat sopimuksen mukaan – kysy edullinen muuttopalvelu omalle reitillesi.",

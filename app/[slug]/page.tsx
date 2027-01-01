@@ -9,7 +9,7 @@ import { FAQ } from "../components/FAQ/FAQ";
 import { Areas } from "../components/Areas/Areas";
 import { Footer } from "../components/Footer/Footer";
 import { areas } from "../lib/areas";
-import { ORG_ID, SITE_URL, site } from "../lib/site";
+import { ORG_ID, PRICE_FROM, SITE_URL, priceFromText, site } from "../lib/site";
 import section from "../components/Section/Section.module.css";
 import styles from "./page.module.css";
 
@@ -69,6 +69,14 @@ export default async function AreaPage({ params }: Props) {
         url,
         provider: { "@id": ORG_ID },
         areaServed: { "@type": "City", name: area.city },
+        offers: {
+          "@type": "Offer",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: PRICE_FROM,
+            priceCurrency: "EUR",
+          },
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -101,7 +109,7 @@ export default async function AreaPage({ params }: Props) {
         <Hero
           title={
             <>
-              Muuttopalvelu {area.city} — edullinen muutto kiinteällä hinnalla
+              Muuttopalvelu {area.city} — muutot {priceFromText}
             </>
           }
           lead={area.lead}

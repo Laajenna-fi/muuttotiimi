@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Phone, CheckCircle2, Mail } from "lucide-react";
 import styles from "./Hero.module.css";
 import { QuoteForm } from "../QuoteForm/QuoteForm";
-import { site } from "../../lib/site";
+import { priceFromText, site } from "../../lib/site";
 
 const defaultTitle = (
   <>
@@ -48,8 +48,7 @@ export function Hero({
               piilokuluja
             </span>
             <span className={styles.benefit}>
-              <CheckCircle2 className={styles.benefitIcon} /> Kotimuutot ja
-              yritysmuutot
+              <CheckCircle2 className={styles.benefitIcon} /> Muutot {priceFromText}
             </span>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ORG_ID, SITE_URL, site } from "./lib/site";
+import { ORG_ID, SITE_URL, foundedYear, site } from "./lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -86,6 +86,7 @@ const jsonLd = {
   "@id": ORG_ID,
   name: site.name,
   legalName: site.legalName,
+  foundingDate: String(foundedYear),
   url: SITE_URL,
   image: `${SITE_URL}${site.ogImage.url}`,
   description: site.description,
