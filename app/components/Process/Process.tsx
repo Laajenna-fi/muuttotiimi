@@ -3,7 +3,7 @@ import {
   ArrowRight,
   ArrowDown,
   CalendarCheck,
-  Boxes,
+  Truck,
   ClipboardList,
   Home,
 } from "lucide-react";
@@ -21,14 +21,14 @@ const steps = [
     text: "Valitset sopivan muuttopäivän kalenterista.",
   },
   {
-    icon: Boxes,
-    title: "3. Pakkaus & kuljetus",
-    text: "Hoidamme pakkauksen ja muuttokuljetuksen huolellisesti puolestasi.",
+    icon: Truck,
+    title: "3. Kantaminen & kuljetus",
+    text: "Kannamme ja kuljetamme tavarasi huolellisesti perille.",
   },
   {
     icon: Home,
     title: "4. Uusi koti",
-    text: "Tavarat paikoillaan ja avaimet käteen.",
+    text: "Tavarat ovat paikoillaan uudessa kodissa.",
   },
 ];
 

@@ -24,7 +24,7 @@
 }
 @media (min-width: 1024px) {
   .cards4 {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   }
 }
 .card {
@@ -40,6 +40,8 @@
   color: var(--primary);
 }
 .cardTitle {
+  margin: 0;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--foreground);
 }

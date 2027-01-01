@@ -1,0 +1,7 @@
+.link {
+  display: block;
+  transition: border-color 150ms ease;
+}
+.link:hover {
+  border-color: var(--primary);
+}

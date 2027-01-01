@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
@@ -36,7 +36,7 @@ const STEPS = [
   "Yhteystiedot",
 ];
 
-const SERVICE_OPTIONS = ["Pakkauspalvelut", "Kierrätyspalvelut", "Varastointi"];
+const SERVICE_OPTIONS = ["Kierrätyspalvelut", "Varastointi"];
 
 export function QuoteForm({
   compact = false,
@@ -59,9 +59,23 @@ export function QuoteForm({
   const [state, handleSubmit] = useForm("xaqzevno");
   const formError = state.errors?.getFormErrors()[0]?.message;
 
+  // The confirmation is much shorter than the form it replaces, so on phones it
+  // would end up above the visible area. Bring it into view.
+  const confirmRef = useRef<HTMLParagraphElement | null>(null);
+  useEffect(() => {
+    if (state.succeeded) {
+      confirmRef.current?.scrollIntoView({ block: "center" });
+    }
+  }, [state.succeeded]);
+
   if (state.succeeded) {
     return (
-      <p className={styles.confirm}>
+      <p
+        id="lomake"
+        ref={confirmRef}
+        role="status"
+        className={styles.confirm}
+      >
         <CheckCircle2 className={styles.confirmIcon} /> Kiitos! Olemme pian
         yhteydessä.
       </p>

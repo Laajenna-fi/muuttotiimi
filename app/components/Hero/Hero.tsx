@@ -1,26 +1,31 @@
-import { Phone, Sparkles, CheckCircle2, Mail } from "lucide-react";
+import type { ReactNode } from "react";
+import { Phone, CheckCircle2, Mail } from "lucide-react";
 import styles from "./Hero.module.css";
 import { QuoteForm } from "../QuoteForm/QuoteForm";
-import { site } from "../../lib/site";
+import { priceFromText, site } from "../../lib/site";
 
-export function Hero() {
+const defaultTitle = (
+  <>
+    Edullinen muuttopalvelu pääkaupunkiseudulla ja Kirkkonummella — muutto
+    sujuu, kun homman hoitaa <span className={styles.accent}>Muuttotiimi</span>.
+  </>
+);
+
+const defaultLead =
+  "Luotettava ja edullinen muuttopalvelu kotitalouksille ja yrityksille " +
+  "Helsingissä, Espoossa, Vantaalla ja Kirkkonummella. Kannamme ja " +
+  "kuljetamme tavarasi perille ilman yllätyksiä.";
+
+export function Hero({
+  title = defaultTitle,
+  lead = defaultLead,
+}: Readonly<{ title?: ReactNode; lead?: string }>) {
   return (
     <section className={styles.section}>
       <div className={styles.grid}>
         <div className={styles.content}>
-          {/* <span className={styles.badge}>
-            <Sparkles className={styles.badgeIcon} /> Reilut hinnat, ei
-            piilokuluja
-          </span> */}
-          <h1 className={styles.title}>
-            Edullinen muuttopalvelu pääkaupunkiseudulla — muutto sujuu, kun
-            homman hoitaa <span className={styles.accent}>Muuttotiimi</span>.
-          </h1>
-          <p className={styles.lead}>
-            Luotettava ja edullinen muuttopalvelu kotitalouksille ja yrityksille
-            Helsingissä, Espoossa ja Vantaalla. Pakkaamme, kannamme ja
-            kuljetamme — saat avaimet käteen ‑muuton ilman yllätyksiä.
-          </p>
+          <h1 className={styles.title}>{title}</h1>
+          <p className={styles.lead}>{lead}</p>
           <div className={styles.actions}>
             <a href={`tel:${site.phone}`} className={styles.primaryBtn}>
               <Phone className={styles.actionIcon} /> {"\u00A0"}{" "}
@@ -43,8 +48,7 @@ export function Hero() {
               piilokuluja
             </span>
             <span className={styles.benefit}>
-              <CheckCircle2 className={styles.benefitIcon} /> Kotitalousvähennys
-              & Y-tunnus
+              <CheckCircle2 className={styles.benefitIcon} /> Muutot {priceFromText}
             </span>
           </div>
         </div>
