@@ -3,16 +3,18 @@
 
 export const SITE_URL = "https://www.muuttotiimi.fi";
 
+// schema.org @id of the company; other structured data refers to it.
+export const ORG_ID = `${SITE_URL}/#muuttotiimi`;
+
 export const site = {
   name: "Muuttotiimi",
   legalName: "Renovim Oy",
   url: SITE_URL,
-  // Short, keyword-rich tagline used across metadata.
-  tagline: "Edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla",
+  // Homepage <title>: names the target cities, under ~65 characters.
+  title: "Muuttopalvelu Helsinki, Espoo, Vantaa ja Kirkkonummi | Muuttotiimi",
   description:
-    "Muuttotiimi on edullinen ja luotettava muuttopalvelu pääkaupunkiseudulla. " +
-    "Hoidamme kotimuutot, yritysmuutot, pakkauspalvelun ja muuttokuljetukset " +
-    "Helsingissä, Espoossa ja Vantaalla – kiinteällä hinnalla ja kotitalousvähennyksellä.",
+    "Edullinen muuttopalvelu Helsingissä, Espoossa, Vantaalla ja Kirkkonummella. " +
+    "Kotimuutot, yritysmuutot ja pakkaus kiinteällä hinnalla. Pyydä tarjous!",
   phone: "+358449778188",
   phoneDisplay: "+358 44 977 8188",
   email: "info@muuttotiimi.fi",
@@ -27,13 +29,18 @@ export const site = {
     "Helsinki",
     "Espoo",
     "Vantaa",
-    "Kauniainen",
     "Kirkkonummi",
+    "Kauniainen",
     "Sipoo",
     "Tuusula",
     "Järvenpää",
   ],
-  ogImage: "/hero-background.jpg",
+  ogImage: {
+    url: "/og-image.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Muuttotiimin muuttajat kantavat muuttolaatikoita pakettiautoon",
+  },
   keywords: [
     "muuttopalvelu",
     "muuttofirma",
@@ -52,8 +59,8 @@ export const site = {
     "muuttopalvelu Helsinki",
     "muuttopalvelu Espoo",
     "muuttopalvelu Vantaa",
+    "muuttopalvelu Kirkkonummi",
     "muutto pääkaupunkiseutu",
-    "kotitalousvähennys muutto",
     "avaimet käteen muutto",
   ],
 };

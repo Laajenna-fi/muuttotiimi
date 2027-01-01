@@ -1,21 +1,23 @@
-import { Phone, Truck } from "lucide-react";
+import Link from "next/link";
+import { Truck } from "lucide-react";
 import styles from "./Navbar.module.css";
 
 export function Navbar() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <a href="#" className={styles.brand}>
+        <Link href="/" className={styles.brand}>
           <span className={styles.brandMark}>
             <Truck className={styles.brandIcon} />
           </span>
           Muuttotiimi
-        </a>
+        </Link>
         <nav className={styles.nav}>
-          <a href="#prosessi">Prosessi</a>
-          <a href="#meista">Meistä</a>
-          <a href="#palvelut">Palvelut</a>
-          <a href="#faq">FAQ</a>
+          <Link href="/#prosessi">Prosessi</Link>
+          <Link href="/#meista">Meistä</Link>
+          <Link href="/#palvelut">Palvelut</Link>
+          <Link href="/#alueet">Alueet</Link>
+          <Link href="/#faq">FAQ</Link>
         </nav>
         <a href="#lomake" className={styles.cta}>
           Pyydä tarjous

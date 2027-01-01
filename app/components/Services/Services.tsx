@@ -5,7 +5,7 @@ const items = [
   {
     icon: Home,
     title: "Kotimuutot",
-    text: "Kotimuutto yksiöistä omakotitaloihin Helsingissä, Espoossa ja Vantaalla.",
+    text: "Kotimuutto yksiöistä omakotitaloihin Helsingissä, Espoossa, Vantaalla ja Kirkkonummella.",
   },
   {
     icon: Truck,
@@ -24,16 +24,18 @@ const items = [
   },
 ];
 
-export function Services() {
+export function Services({
+  heading = "Muuttopalvelut pääkaupunkiseudulla",
+}: Readonly<{ heading?: string }>) {
   return (
     <section id="palvelut" className={styles.tinted}>
       <div className={styles.container}>
-        <h2 className={styles.heading}>Muuttopalvelut pääkaupunkiseudulla</h2>
+        <h2 className={styles.heading}>{heading}</h2>
         <div className={styles.cards4}>
           {items.map((i) => (
             <div key={i.title} className={styles.card}>
               <i.icon className={styles.icon} />
-              <div className={styles.cardTitle}>{i.title}</div>
+              <h3 className={styles.cardTitle}>{i.title}</h3>
               <p className={styles.cardText}>{i.text}</p>
             </div>
           ))}

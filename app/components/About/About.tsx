@@ -18,7 +18,7 @@ export function About() {
           </p>
           <ul className={styles.list}>
             <li className={styles.listItem}>
-              <CheckCircle2 className={styles.listIcon} /> Yli 2 000
+              <CheckCircle2 className={styles.listIcon} /> Yli 1 000
               onnistunutta muuttoa pääkaupunkiseudulla
             </li>
             <li className={styles.listItem}>
@@ -26,8 +26,8 @@ export function About() {
               asiakasarvioissa
             </li>
             <li className={styles.listItem}>
-              <CheckCircle2 className={styles.listIcon} /> Vastuuvakuutus ja
-              kotitalousvähennys aina mukana
+              <CheckCircle2 className={styles.listIcon} /> Vastuuvakuutus
+              aina mukana
             </li>
           </ul>
         </div>

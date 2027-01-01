@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { SITE_URL, site } from "./lib/site";
+import { ORG_ID, SITE_URL, site } from "./lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} – ${site.tagline}`,
-    template: `%s | ${site.name} – Muuttopalvelu pääkaupunkiseudulla`,
+    default: site.title,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   keywords: site.keywords,
@@ -26,30 +26,20 @@ export const metadata = {
   creator: site.name,
   publisher: site.legalName,
   category: "Muuttopalvelut",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "fi_FI",
     url: SITE_URL,
     siteName: site.name,
-    title: `${site.name} – ${site.tagline}`,
+    title: site.title,
     description: site.description,
-    images: [
-      {
-        url: site.ogImage,
-        width: 1200,
-        height: 675,
-        alt: "Muuttotiimi – edullinen muuttopalvelu pääkaupunkiseudulla",
-      },
-    ],
+    images: [site.ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} – ${site.tagline}`,
+    title: site.title,
     description: site.description,
-    images: [site.ogImage],
+    images: [site.ogImage.url],
   },
   robots: {
     index: true,
@@ -87,15 +77,17 @@ export const viewport = {
 };
 
 // Structured data (schema.org) so Google can show rich results for the
-// moving company: name, service area, contact details and reviews.
+// moving company: name, service area and contact details. Do not add
+// aggregateRating here: Google does not allow a business to mark up its own
+// ratings, and breaking that rule can cost the site its rich results.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MovingCompany",
-  "@id": `${SITE_URL}/#muuttotiimi`,
+  "@id": ORG_ID,
   name: site.name,
   legalName: site.legalName,
   url: SITE_URL,
-  image: `${SITE_URL}${site.ogImage}`,
+  image: `${SITE_URL}${site.ogImage.url}`,
   description: site.description,
   telephone: site.phone,
   email: site.email,
@@ -126,12 +118,6 @@ const jsonLd = {
     ],
     opens: "08:00",
     closes: "20:00",
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "2000",
-    bestRating: "5",
   },
   knowsAbout: [
     "Kotimuutto",

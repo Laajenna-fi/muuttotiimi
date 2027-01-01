@@ -6,14 +6,16 @@ import {
 } from "../ui/accordion";
 import styles from "./FAQ.module.css";
 
-const faqs = [
+type FaqItem = { q: string; a: string };
+
+const generalFaqs: FaqItem[] = [
   {
     q: "Millä alueilla teette muuttoja?",
-    a: "Teemme kotimuuttoja ja yritysmuuttoja koko pääkaupunkiseudulla: Helsinki, Espoo, Vantaa ja Kauniainen sekä lähikunnat kuten Kirkkonummi, Sipoo, Tuusula ja Järvenpää. Myös pidemmät kotimaan muutot onnistuvat sopimuksen mukaan – kysy edullinen muuttopalvelu omalle reitillesi.",
+    a: "Teemme kotimuuttoja ja yritysmuuttoja Helsingissä, Espoossa, Vantaalla, Kirkkonummella ja Kauniaisissa sekä lähikunnissa, kuten Sipoossa, Tuusulassa ja Järvenpäässä. Myös pidemmät kotimaan muutot onnistuvat sopimuksen mukaan – kysy edullinen muuttopalvelu omalle reitillesi.",
   },
   {
     q: "Saako muuttopalvelusta kotitalousvähennyksen?",
-    a: "Kyllä. Muuttopalvelumme työn osuus on kotitalousvähennyskelpoinen, kun muutto tehdään kotitalouteen. Vähennys pienentää muuton lopullista hintaa merkittävästi. Saat laskun erittelyn, josta verottajan edellyttämä työn osuus käy ilmi.",
+    a: "Muuttotyöstä ei saa kotitalousvähennystä. Verohallinnon ohjeen mukaan tavaroiden pakkaaminen, kantaminen ja kuljettaminen sekä vanhojen huonekalujen purkaminen ja kokoaminen muuton yhteydessä eivät ole vähennyskelpoisia. Vanhan ja uuden asunnon siivouksesta vähennyksen voi sen sijaan saada. Tarkista ajantasaiset ehdot osoitteesta vero.fi.",
   },
   {
     q: "Mitä eri maksutapoja tarjoamme?",
@@ -37,30 +39,33 @@ const faqs = [
   },
 ];
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: f.a,
-    },
-  })),
-};
+export function FAQ({
+  heading = "Usein kysyttyä muuttopalvelusta",
+  items = generalFaqs,
+}: Readonly<{ heading?: string; items?: FaqItem[] }>) {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    })),
+  };
 
-export function FAQ() {
   return (
     <section id="faq" className={styles.section}>
       <div className={styles.container}>
-        <h2 className={styles.heading}>Usein kysyttyä muuttopalvelusta</h2>
+        <h2 className={styles.heading}>{heading}</h2>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
         <Accordion type="single" collapsible>
-          {faqs.map((f, i) => (
+          {items.map((f, i) => (
             <AccordionItem key={i} value={`item-${i}`}>
               <AccordionTrigger>{f.q}</AccordionTrigger>
               <AccordionContent>{f.a}</AccordionContent>

@@ -1,5 +1,6 @@
 import { Truck } from "lucide-react";
 import styles from "./Footer.module.css";
+import { areas } from "../../lib/areas";
 import { site } from "../../lib/site";
 import Link from "next/link";
 
@@ -16,14 +17,29 @@ export function Footer() {
           </div>
           <p className={styles.text}>
             Edullinen ja luotettava muuttopalvelu ja muuttoapu
-            pääkaupunkiseudulla — Helsinki, Espoo ja Vantaa. {site.legalName},
+            pääkaupunkiseudulla — Helsinki, Espoo, Vantaa ja
+            Kirkkonummi. {site.legalName},
             Y-tunnus {site.businessId}.
           </p>
         </div>
         <div className={styles.textColumn}>
           <div className={styles.label}>Yhteys</div>
-          <p className={styles.contactLine}>{site.phoneDisplay}</p>
-          <p>{site.email}</p>
+          <p className={styles.contactLine}>
+            <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+          </p>
+          <p>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        </div>
+        <div className={styles.textColumn}>
+          <div className={styles.label}>Toimialueet</div>
+          <ul className={styles.linkList}>
+            {areas.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/${a.slug}`}>Muuttopalvelu {a.city}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className={styles.textColumn}>
           <div className={styles.label}>Maksutavat</div>
@@ -36,9 +52,6 @@ export function Footer() {
               ),
             )}
           </div>
-          <p className={styles.smallText}>
-            Kotitalousvähennyskelpoinen muuttopalvelu.
-          </p>
         </div>
       </div>
       <div className={styles.copyright}>
